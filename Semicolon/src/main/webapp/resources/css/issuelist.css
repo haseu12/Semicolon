@@ -1,57 +1,16 @@
 @charset "UTF-8";
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
 
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f0f2f5;
-    display: flex;
-    height: 100vh;
-    overflow: hidden;
-}
-
-.wrapper {
-    display: flex;
-    width: 100%;
-}
-
+/* 메인 콘텐츠 영역 (사이드바 옆) */
 .main-content {
-    flex-grow: 1;
+    flex-grow: 1; /* 남은 공간을 모두 차지하도록 */
     padding: 20px;
-    background-color: #f0f2f5;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
+    background-color: #f0f2f5; /* 메인 콘텐츠 배경색 */
+    overflow-y: auto; /* 내용이 많아지면 스크롤바 생성 */
+    display: flex; /* 내부 요소들을 Flexbox로 배치 */
+    flex-direction: column; /* 세로 방향으로 정렬 */
 }
 
-/* temporary-main-header는 issueList.jsp에서 제거하기로 했으니
-   CSS에서도 이 부분을 삭제하는 것을 고려할 수 있습니다.
-   만약 남겨둘 예정이라면 여기에 위치시키세요. */
-.temporary-main-header {
-    display: flex;
-    justify-content: flex-end;
-    padding-bottom: 20px;
-    margin-bottom: 20px;
-}
-.temporary-main-header .nav-item {
-    font-size: 16px;
-    font-weight: bold;
-    margin-left: 30px;
-    color: #555;
-    text-decoration: none;
-}
-.temporary-main-header .nav-item:hover {
-    color: #6A3CD7;
-}
-
-.page-title {
-    font-size: 24px;
-    color: #333;
-    margin-bottom: 20px;
-}
+/* 메인 콘텐츠 내 실제 내용 영역 */
 .content-area {
     background-color: #ffffff;
     border-radius: 8px;
@@ -64,6 +23,13 @@ body {
     color: initial;
     text-align: initial;
     position: relative; /* 모달 때문에 필요 */
+}
+
+/* 페이지 제목 (이슈) */
+.page-title {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 20px;
 }
 
 /* 이슈 검색창 및 생성 버튼 컨테이너 */
@@ -156,6 +122,20 @@ body {
     white-space: nowrap; /* 헤더 텍스트 줄바꿈 방지 */
 }
 
+/* 이슈 제목 링크 */
+.issue-title-link {
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.issue-title-link:hover {
+    color: #6A3CD7; /* 호버 시 보라색 */
+    text-decoration: underline;
+}
+
+
 /* 담당자 아바타 */
 .user-avatar {
     width: 30px;
@@ -192,6 +172,58 @@ body {
 .status-badge.completed-badge { background-color: #5bc0de; }
 .status-badge.inreview-badge { background-color: #f0ad4e; }
 .status-badge.pending-badge { background-color: #d9534f; }
+
+/* 페이지네이션 스타일 */
+.pagination {
+    display: flex;
+    justify-content: center; /* 가운데 정렬 */
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0; /* 테이블과 구분선 */
+}
+
+.pagination .page-link {
+    display: block;
+    padding: 8px 12px;
+    margin: 0 5px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.pagination .page-link:hover {
+    background-color: #f5f5f5;
+    border-color: #ccc;
+}
+
+.pagination .page-link.active {
+    background-color: #6A3CD7;
+    color: #ffffff;
+    border-color: #6A3CD7;
+    font-weight: bold;
+}
+
+.pagination .page-link.prev-next {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* 모달 오버레이 스타일 */
+.modal-overlay {
+    display: none; /* 처음에는 숨김 */
+    position: fixed; /* 화면 전체에 고정 */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* 반투명 검은색 */
+    z-index: 1000; /* 모달보다 아래에 */
+}
+
+/* 모달 창 스타일 */
 .modal {
     display: none; /* 처음에는 숨김 */
     position: fixed; /* 화면의 가운데에 고정 */
@@ -204,6 +236,8 @@ body {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     z-index: 1001; /* 오버레이 위에 표시 */
     width: 400px; /* 적절한 너비 설정 */
+    max-height: 90vh; /* 화면보다 커지지 않도록 */
+    overflow-y: auto; /* 내용이 많으면 스크롤 */
 }
 
 .modal h2 {
@@ -223,7 +257,7 @@ body {
 .modal-content input,
 .modal-content textarea,
 .modal-content select {
-    width: calc(100% - 22px);
+    width: 100%; /* calc(100% - 22px) 대신 100% 사용, box-sizing: border-box; 때문 */
     padding: 10px;
     margin-bottom: 15px;
     border: 1px solid #ddd;
@@ -273,7 +307,7 @@ body {
     background-color: #e0e0e0;
 }
 
-/* 배경 흐림 효과 스타일 */
+/* 배경 흐림 효과 스타일 (모달 활성화 시 메인 콘텐츠 흐리게) */
 body.modal-active .wrapper .main-content {
     filter: blur(5px);
     -webkit-filter: blur(5px);

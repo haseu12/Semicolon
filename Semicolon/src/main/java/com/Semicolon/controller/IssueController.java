@@ -1,35 +1,59 @@
-package com.Semicolon.controller; // 패키지명은 실제 프로젝트에 맞게
+package com.Semicolon.controller;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@Controller // 서블릿 대신 Spring MVC의 컨트롤러임을 명시
+// 새로 분리된 DTO 클래스들을 import 합니다.
+import com.Semicolon.dto.IssueDto;
+import com.Semicolon.dto.CommentDto;
+
+@Controller
 public class IssueController {
 
-    @GetMapping("/main/issuelist") // 이슈 목록 페이지
-    public String issueList() {
+    @GetMapping("/main/issuelist")
+    public String issueList(Model model) {
         System.out.println("Spring MVC IssueController: GET /main/issuelist 요청 수신.");
-        return "organization/issue/issuelist"; // WEB-INF/views/organization/issue/issuelist.jsp
+
+        List<IssueDto> issueList = new ArrayList<>();
+        issueList.add(new IssueDto("ISU-220", "ISU-220 긴급 오류 발생", "Ongoing", "Critical", "Task A", "긴급 시스템 오류 발생, 즉시 처리 필요.", null));
+        issueList.add(new IssueDto("ISU-210", "ISU-210 로그인 기능 개선", "Completed", "Moderate", "Task B", "사용자 경험 향상을 위한 로그인 기능 개선.", null));
+        issueList.add(new IssueDto("ISU-205", "ISU-205 UI/UX 디자인 개선", "InReview", "Minor", "Task C", "메인 페이지 UI/UX 개선 작업.", null));
+        issueList.add(new IssueDto("ISU-198", "ISU-198 데이터베이스 연동 문제", "Pending", "High", "Task D", "데이터베이스 연결 시 발생하는 문제점 해결.", null));
+
+        model.addAttribute("issueList", issueList);
+
+        return "organization/issue/issuelist";
     }
 
- // 2. 이슈 상세 페이지 매핑 (새로 추가)
-    @GetMapping("/main/issue/{issueId}") // {issueId}는 URL에서 변수를 추출하겠다는 의미
+    @GetMapping("/main/issue/{issueId}")
     public String getIssueDetail(@PathVariable("issueId") String issueId, Model model) {
         System.out.println("Spring MVC IssueController: GET /main/issue/" + issueId + " 요청 수신.");
 
-        // 여기에서 issueId를 사용하여 데이터베이스에서 해당 이슈의 상세 정보를 조회합니다.
-        // (가장 중요한 부분입니다. 실제 데이터를 가져와서 model에 넣어주세요.)
-        // 예: IssueDto issue = issueService.getIssueById(issueId);
-        // model.addAttribute("issue", issue); // JSP에서 'issue'라는 이름으로 접근 가능
+        List<CommentDto> comments = new ArrayList<>();
+        comments.add(new CommentDto("Kim mimi", "2 hours ago", "댓글메시"));
+        comments.add(new CommentDto("Park Chulsu", "1 hour ago", "이슈 확인했습니다. 빠르게 처리하겠습니다."));
 
-        // 임시 데이터 (실제 데이터로 교체해야 함)
-        model.addAttribute("issueName", "ISU-15");
-        model.addAttribute("taskName", "TSK-13(클릭하면 해당일감으로 이동합니다.)");
-        model.addAttribute("issueContent", "내용을 입력하세요.");
-        // 기타 필요 데이터 (작성자, 시간, 댓글 목록 등)
+        IssueDto issue = null;
+        if ("ISU-220".equals(issueId)) {
+            issue = new IssueDto("ISU-220", "ISU-220 긴급 오류 발생", "Ongoing", "Critical", "Task A", "긴급 시스템 오류 발생, 즉시 처리 필요.", comments);
+        } else if ("ISU-210".equals(issueId)) {
+            issue = new IssueDto("ISU-210", "ISU-210 로그인 기능 개선", "Completed", "Moderate", "Task B", "사용자 경험 향상을 위한 로그인 기능 개선.", comments);
+        } else if ("ISU-205".equals(issueId)) {
+            issue = new IssueDto("ISU-205", "ISU-205 UI/UX 디자인 개선", "InReview", "Minor", "Task C", "메인 페이지 UI/UX 개선 작업.", comments);
+        } else if ("ISU-198".equals(issueId)) {
+            issue = new IssueDto("ISU-198", "ISU-198 데이터베이스 연동 문제", "Pending", "High", "Task D", "데이터베이스 연결 시 발생하는 문제점 해결.", comments);
+        } else {
+            System.out.println("Issue ID not found: " + issueId);
+            issue = new IssueDto(issueId, "알 수 없는 이슈", "Unknown", "None", "알 수 없는 일감", "해당 이슈를 찾을 수 없습니다.", new ArrayList<>());
+        }
 
-        return "organization/issue/issueDetail"; // WEB-INF/views/organization/issue/issueDetail.jsp
+        model.addAttribute("issue", issue);
+
+        return "organization/issue/issuedetail";
     }
 }
