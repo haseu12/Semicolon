@@ -1,46 +1,34 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<%-- 공통 CSS 파일 연결 --%>
-<link rel="stylesheet"
-	href="${pageContext.request.contextPath}/resources/css/sidebar.css">
-<link rel="stylesheet"
-	href="${pageContext.request.contextPath}/resources/css/issuelist.css">
-<link rel="stylesheet"
-	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이슈 목록</title>
+
+<%-- CSS 파일 로드: 순서가 중요합니다 (일반적으로 공통 -> 특정) --%>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/common.css"> <%-- 모든 페이지에 적용될 공통 CSS --%>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/sidebar.css"> <%-- 사이드바 전용 CSS --%>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/issuelist.css"> <%-- 이슈 목록 페이지 전용 CSS --%>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> <%-- 아이콘 라이브러리 --%>
 
 <style>
-        /* 추가적으로 issueList.jsp에만 적용될 스타일이 있다면 여기에 작성 */
-        /*
-        .temporary-main-header는 issueList.jsp에서 제거하기로 했으니
-        CSS에서도 이 부분을 삭제하는 것을 고려할 수 있습니다.
-        만약 남겨둘 예정이라면 여기에 위치시키세요.
-        */
-        .temporary-main-header {
-            display: flex;
-            justify-content: flex-end;
-            padding-bottom: 20px;
-            margin-bottom: 20px;
-        }
-        .temporary-main-header .nav-item {
-            font-size: 16px;
-            font-weight: bold;
-            margin-left: 30px;
-            color: #555;
-            text-decoration: none;
-        }
-        .temporary-main-header .nav-item:hover {
-            color: #6A3CD7;
-        }
-    </style>
+    
+</style>
 </head>
 <body>
-    <div class="wrapper">
-        <jsp:include page="/WEB-INF/views/common/sidebar.jsp" /> 
+    <%-- 1. 헤더 포함 --%>
+    <%@ include file="/WEB-INF/views/module/header.jsp" %>
 
+    <%-- 2. 메인 레이아웃 컨테이너 (사이드바 + 실제 콘텐츠) --%>
+    <div class="main-layout-container">
+        <%-- 2.1. 사이드바 포함 --%>
+        <jsp:include page="/WEB-INF/views/common/sidebar.jsp" />
+
+        <%-- 2.2. 실제 페이지 콘텐츠 영역 --%>
         <div class="main-content">
             <h2 class="page-title">이슈</h2> <%-- "이슈" 페이지 제목 --%>
 
@@ -71,10 +59,9 @@
                             <c:choose>
                                 <c:when test="${not empty issueList}">
                                     <c:forEach var="issue" items="${issueList}">
-                                        <%-- <tr>
+                                        <tr>
                                             <td><i class="status-icon fas fa-circle ${issue.status.toLowerCase()}"></i></td>
                                             <td>
-                                                이슈 상세 페이지로 이동하는 링크
                                                 <a href="${pageContext.request.contextPath}/main/issue/${issue.issueId}" class="issue-title-link">
                                                     ${issue.issueName}
                                                 </a>
@@ -82,14 +69,16 @@
                                             <td><span class="status-badge ${issue.status.toLowerCase()}-badge">${issue.status}</span></td>
                                             <td>${issue.urgency}</td>
                                             <td><img src="${pageContext.request.contextPath}/resources/images/user_avatar.png" alt="User" class="user-avatar"></td>
-                                        </tr> --%>
+                                        </tr>
                                     </c:forEach>
                                 </c:when>
-                                
+                                <c:otherwise>
+                                    <tr><td colspan="5" style="text-align: center; padding: 20px;">등록된 이슈가 없습니다.</td></tr>
+                                </c:otherwise>
                             </c:choose>
 
                             <%-- 개발/테스트를 위한 임시 데이터 (실제 데이터 연동 시 삭제) --%>
-                            <tr>
+                            <%-- <tr>
                                 <td><i class="status-icon fas fa-circle ongoing"></i></td>
                                 <td><a href="${pageContext.request.contextPath}/main/issue/ISU-220" class="issue-title-link">ISU-220 긴급 오류 발생</a></td>
                                 <td><span class="status-badge ongoing-badge">Ongoing</span></td>
@@ -103,20 +92,20 @@
                                 <td>Moderate</td>
                                 <td><img src="${pageContext.request.contextPath}/resources/images/user_avatar.png" alt="User" class="user-avatar"></td>
                             </tr>
-                             <tr>
+                            <tr>
                                 <td><i class="status-icon fas fa-circle inreview"></i></td>
                                 <td><a href="${pageContext.request.contextPath}/main/issue/ISU-205" class="issue-title-link">ISU-205 UI/UX 디자인 개선</a></td>
                                 <td><span class="status-badge inreview-badge">In review</span></td>
                                 <td>Minor</td>
                                 <td><img src="${pageContext.request.contextPath}/resources/images/user_avatar.png" alt="User" class="user-avatar"></td>
                             </tr>
-                             <tr>
+                            <tr>
                                 <td><i class="status-icon fas fa-circle pending"></i></td>
                                 <td><a href="${pageContext.request.contextPath}/main/issue/ISU-198" class="issue-title-link">ISU-198 데이터베이스 연동 문제</a></td>
                                 <td><span class="status-badge pending-badge">Pending</span></td>
                                 <td>High</td>
                                 <td><img src="${pageContext.request.contextPath}/resources/images/user_avatar.png" alt="User" class="user-avatar"></td>
-                            </tr>
+                            </tr> --%>
                         </tbody>
                     </table>
                 </div>
@@ -133,8 +122,9 @@
 
             </div> <%-- /content-area --%>
         </div> <%-- /main-content --%>
-    </div> <%-- /wrapper --%>
+    </div> <%-- /main-layout-container --%>
 
+    <%-- 모달 관련 div와 스크립트 (이 페이지에만 필요하므로 여기에 유지) --%>
     <div id="createIssueModal" class="modal">
         <h2>새 이슈 생성</h2>
         <div class="modal-content">
@@ -167,6 +157,11 @@
     </div>
     <div id="modalOverlay" class="modal-overlay"></div>
 
+    <%-- 3. 푸터 포함 --%>
+    <%@ include file="/WEB-INF/views/module/footer.jsp" %>
+
+    <%-- 4. 페이지에 필요한 JS 파일들 --%>
+    <script src="${pageContext.request.contextPath}/resources/js/common.js"></script>
     <script>
         // 모달 열기 함수
         function openCreateIssueModal() {
