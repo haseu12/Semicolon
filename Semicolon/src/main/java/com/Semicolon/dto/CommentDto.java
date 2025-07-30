@@ -1,24 +1,23 @@
-package com.Semicolon.dto; // DTO 패키지명에 맞게 수정
+// CommentDto.java (예상 구조 - 변경 없음)
+package com.Semicolon.dto;
 
-// 실제 프로젝트에 맞게 수정 필요
-public class CommentDto { // public으로 선언해야 다른 패키지에서 접근 가능
+public class CommentDto {
     private String author;
     private String time;
     private String content;
 
+    // 생성자
     public CommentDto(String author, String time, String content) {
         this.author = author;
         this.time = time;
         this.content = content;
     }
 
-    // Getter
+    // Getter와 Setter (생략)
     public String getAuthor() { return author; }
-    public String getTime() { return time; }
-    public String getContent() { return content; }
-
-    // Setter (필요 시 추가)
     public void setAuthor(String author) { this.author = author; }
+    public String getTime() { return time; }
     public void setTime(String time) { this.time = time; }
+    public String getContent() { return content; }
     public void setContent(String content) { this.content = content; }
 }

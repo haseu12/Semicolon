@@ -1,28 +1,25 @@
 @charset "UTF-8";
 
-/* 메인 콘텐츠 영역 (사이드바 옆) */
+/* ==================================== */
+/* 1. Main Content Area (issuelist specific) */
+/* ==================================== */
+/* common.css에서 기본 스타일이 정의되므로, 여기서는 특화된 오버라이드만 */
 .main-content {
-    flex-grow: 1; /* 남은 공간을 모두 차지하도록 */
-    padding: 20px;
-    background-color: #f0f2f5; /* 메인 콘텐츠 배경색 */
-    overflow-y: auto; /* 내용이 많아지면 스크롤바 생성 */
-    display: flex; /* 내부 요소들을 Flexbox로 배치 */
-    flex-direction: column; /* 세로 방향으로 정렬 */
+    /* common.css에 flex-grow, padding, background-color, box-shadow, border-radius가 정의되어 있음 */
+    /* 필요시 이슈 목록 페이지의 main-content에 추가적인 스타일 정의 */
 }
 
 /* 메인 콘텐츠 내 실제 내용 영역 */
 .content-area {
-    background-color: #ffffff;
+    background-color: #ffffff; /* 컨텐츠 영역 배경색 (common.css의 main-content와 중복될 수 있음, 확인 필요) */
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     padding: 20px;
-    flex-grow: 1;
+    flex-grow: 1; /* 남은 공간을 채우도록 */
     display: flex;
     flex-direction: column;
-    font-size: initial;
-    color: initial;
-    text-align: initial;
-    position: relative; /* 모달 때문에 필요 */
+    /* font-size, color, text-align 초기화는 common.css나 body에서 처리하는 것이 좋습니다. */
+    position: relative; /* 모달 때문에 필요 (common.css에 모달이 있으므로 이 부분은 필요 없을 수도 있음) */
 }
 
 /* 페이지 제목 (이슈) */
@@ -32,7 +29,9 @@
     margin-bottom: 20px;
 }
 
-/* 이슈 검색창 및 생성 버튼 컨테이너 */
+/* ==================================== */
+/* 2. Issue Controls (Search Bar & Create Button) */
+/* ==================================== */
 .issue-controls {
     display: flex; /* 검색창과 버튼을 가로로 정렬 */
     justify-content: space-between; /* 양 끝 정렬 */
@@ -93,11 +92,19 @@
     background-color: #552cb0; /* 호버 시 색상 변경 */
 }
 
+/* ==================================== */
+/* 3. Issue List Table */
+/* ==================================== */
 /* 이슈 목록 테이블 컨테이너 */
 .issue-list-container {
     flex-grow: 1; /* 테이블이 남은 공간을 채우도록 */
     overflow-x: auto; /* 테이블 내용이 길어지면 가로 스크롤 */
-    margin-bottom: 20px; /* 페이지네이션과의 간격 */
+    /* 페이지네이션이 없으므로 margin-bottom 조정 */
+    margin-bottom: 0;
+    
+    /* 세로 스크롤이 필요하다면 여기에 추가 */
+    max-height: calc(100vh - 300px); /* 예시: 뷰포트 높이에서 헤더, 푸터, 기타 요소 제외 */
+    overflow-y: auto; /* 내용이 넘치면 세로 스크롤바 생성 */
 }
 
 /* 이슈 테이블 스타일 */
@@ -135,7 +142,6 @@
     text-decoration: underline;
 }
 
-
 /* 담당자 아바타 */
 .user-avatar {
     width: 30px;
@@ -152,10 +158,12 @@
     vertical-align: middle;
 }
 
-.status-icon.ongoing { color: #5cb85c; } /* 녹색 */
-.status-icon.completed { color: #5bc0de; } /* 파란색 */
-.status-icon.inreview { color: #f0ad4e; } /* 주황색 */
-.status-icon.pending { color: #d9534f; } /* 빨간색 */
+/* 이미지에 맞게 색상 정의 (한글 상태명과 일치시켜야 함) */
+.status-icon.진행중 { color: #5cb85c; } /* 녹색 */
+.status-icon.완료 { color: #5bc0de; } /* 파란색 */
+.status-icon.검토중 { color: #f0ad4e; } /* 주황색 */
+.status-icon.대기중 { color: #d9534f; } /* 빨간색 */
+
 
 /* 상태 배지 (테이블 상태 열) */
 .status-badge {
@@ -168,148 +176,18 @@
     white-space: nowrap; /* 줄바꿈 방지 */
 }
 
-.status-badge.ongoing-badge { background-color: #5cb85c; }
-.status-badge.completed-badge { background-color: #5bc0de; }
-.status-badge.inreview-badge { background-color: #f0ad4e; }
-.status-badge.pending-badge { background-color: #d9534f; }
+/* 이미지에 맞게 색상 정의 (한글 상태명과 일치시켜야 함) */
+.status-badge.진행중-badge { background-color: #5cb85c; }
+.status-badge.완료-badge { background-color: #5bc0de; }
+.status-badge.검토중-badge { background-color: #f0ad4e; }
+.status-badge.대기중-badge { background-color: #d9534f; }
 
-/* 페이지네이션 스타일 */
-.pagination {
-    display: flex;
-    justify-content: center; /* 가운데 정렬 */
-    margin-top: 20px;
-    padding-top: 15px;
-    border-top: 1px solid #f0f0f0; /* 테이블과 구분선 */
-}
 
-.pagination .page-link {
-    display: block;
-    padding: 8px 12px;
-    margin: 0 5px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    text-decoration: none;
-    color: #555;
-    font-size: 14px;
-    transition: background-color 0.2s, border-color 0.2s;
-}
+/* ==================================== */
+/* 4. Pagination & Modal Styles (Removed/Moved) */
+/* ==================================== */
+/* 페이지네이션 스타일은 제거됩니다. */
+/* .pagination { display: none; } */
 
-.pagination .page-link:hover {
-    background-color: #f5f5f5;
-    border-color: #ccc;
-}
-
-.pagination .page-link.active {
-    background-color: #6A3CD7;
-    color: #ffffff;
-    border-color: #6A3CD7;
-    font-weight: bold;
-}
-
-.pagination .page-link.prev-next {
-    font-size: 16px;
-    font-weight: bold;
-}
-
-/* 모달 오버레이 스타일 */
-.modal-overlay {
-    display: none; /* 처음에는 숨김 */
-    position: fixed; /* 화면 전체에 고정 */
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* 반투명 검은색 */
-    z-index: 1000; /* 모달보다 아래에 */
-}
-
-/* 모달 창 스타일 */
-.modal {
-    display: none; /* 처음에는 숨김 */
-    position: fixed; /* 화면의 가운데에 고정 */
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%); /* 가운데 정렬 */
-    background-color: #fff;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    z-index: 1001; /* 오버레이 위에 표시 */
-    width: 400px; /* 적절한 너비 설정 */
-    max-height: 90vh; /* 화면보다 커지지 않도록 */
-    overflow-y: auto; /* 내용이 많으면 스크롤 */
-}
-
-.modal h2 {
-    margin-top: 0;
-    margin-bottom: 20px;
-    color: #333;
-    text-align: center;
-}
-
-.modal-content label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-    color: #555;
-}
-
-.modal-content input,
-.modal-content textarea,
-.modal-content select {
-    width: 100%; /* calc(100% - 22px) 대신 100% 사용, box-sizing: border-box; 때문 */
-    padding: 10px;
-    margin-bottom: 15px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    font-size: 14px;
-    box-sizing: border-box;
-    outline: none;
-}
-
-.modal-content textarea {
-    resize: vertical;
-    min-height: 100px;
-}
-
-.modal-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.modal-buttons button {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.modal-buttons .confirm-btn {
-    background-color: #6A3CD7;
-    color: #fff;
-}
-
-.modal-buttons .confirm-btn:hover {
-    background-color: #552cb0;
-}
-
-.modal-buttons .cancel-btn {
-    background-color: #f0f0f0;
-    color: #333;
-}
-
-.modal-buttons .cancel-btn:hover {
-    background-color: #e0e0e0;
-}
-
-/* 배경 흐림 효과 스타일 (모달 활성화 시 메인 콘텐츠 흐리게) */
-body.modal-active .wrapper .main-content {
-    filter: blur(5px);
-    -webkit-filter: blur(5px);
-    pointer-events: none; /* 흐려진 영역 클릭 방지 */
-}
+/* 모달 관련 스타일은 common.css로 이동했으므로 여기서는 제거됩니다. */
+/* .modal, .modal-overlay 등은 common.css 참조 */
