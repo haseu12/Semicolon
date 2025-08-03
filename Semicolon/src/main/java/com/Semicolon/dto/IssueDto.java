@@ -1,30 +1,32 @@
-// IssueDto.java (예상 구조 - 변경 없음)
 package com.Semicolon.dto;
 
 import java.util.List;
 
 public class IssueDto {
-	private String issueId;
-	private String issueName;
-	private String status; // '진행 중', '완료', '검토 중', '대기 중'
-	private String urgency; // 'Critical', 'High', 'Moderate', 'Minor'
-	private String taskName;
-	private String issueContent;
-	private List<CommentDto> comments;
-	private String taskId; // 일감 ID (링크 이동 시 식별자용)
-	// 생성자
+    private String issueId;
+    private String issueName;
+    private String status; // '진행 중', '완료', '검토 중', '대기 중'
+    private String urgency; // 'Critical', 'High', 'Moderate', 'Minor'
+    private String taskName;
+    private String issueContent;
+    private List<CommentDto> comments;
+    private String taskId; // 일감 ID (링크 이동 시 식별자용)
+    private String assignee;
 
-	public IssueDto(String issueId, String issueName, String status, String urgency,
-            String taskName, String issueContent, List<CommentDto> comments, String taskId) {
-this.issueId = issueId;
-this.issueName = issueName;
-this.status = status;
-this.urgency = urgency;
-this.taskName = taskName;
-this.issueContent = issueContent;
-this.comments = comments;
-this.taskId = taskId;
-}
+    // 수정된 생성자
+    // 매개변수 순서를 오류 메시지에 맞춰 재정렬합니다.
+    public IssueDto(String issueId, String issueName, String status, String urgency,
+                    String taskName, String issueContent, String taskId, List<CommentDto> comments, String assignee) {
+        this.issueId = issueId;
+        this.issueName = issueName;
+        this.status = status;
+        this.urgency = urgency;
+        this.taskName = taskName;
+        this.issueContent = issueContent;
+        this.taskId = taskId; // taskId를 comments 앞에 위치시킵니다.
+        this.comments = comments;
+        this.assignee = assignee;
+    }
 
 	// Getter와 Setter (생략)
 	public String getIssueId() {
@@ -91,4 +93,13 @@ this.taskId = taskId;
 	public void setTaskId(String taskId) {
 		this.taskId = taskId;
 	}
+
+	public String getAssignee() {
+		return assignee;
+	}
+
+	public void setAssignee(String assignee) {
+		this.assignee = assignee;
+	}
+	
 }

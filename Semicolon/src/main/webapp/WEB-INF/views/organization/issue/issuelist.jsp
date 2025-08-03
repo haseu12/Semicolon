@@ -44,7 +44,7 @@
                                 <th></th> <%-- 상태 아이콘을 위한 빈 열 --%>
                                 <th>이슈 명</th>
                                 <th>상태</th>
-                                <th>긴급도</th>
+                                <th>우선순위</th>
                                 <th>담당자</th>
                             </tr>
                         </thead>
@@ -67,7 +67,7 @@
                                             </td>
                                             <td><span class="status-badge ${statusBadgeClass}">${issue.status}</span></td>
                                             <td>${issue.urgency}</td>
-                                            <td><img src="${pageContext.request.contextPath}/resources/images/user_avatar.png" alt="User" class="user-avatar"></td>
+                                            <td>${issue.assignee}</td>
                                         </tr>
                                     </c:forEach>
                                 </c:when>
@@ -78,9 +78,6 @@
                         </tbody>
                     </table>
                 </div>
-
-                <%-- 페이지네이션 div는 제거되었습니다. --%>
-                <%-- <div class="pagination"> ... </div> --%>
 
             </div> <%-- /content-area --%>
         </div> <%-- /main-content --%>
@@ -105,7 +102,7 @@
                 <option value="대기 중">대기 중</option>
             </select>
 
-            <label for="urgencySelect">긴급도</label> <%-- '긴급도' 필드 추가 --%>
+            <label for="urgencySelect">우선순위</label> <%-- '긴급도' 필드 추가 --%>
             <select id="urgencySelect">
                 <option value="">선택</option>
                 <option value="Critical">Critical</option>
@@ -124,7 +121,7 @@
             </select>
         </div>
         <div class="modal-buttons">
-            <button class="confirm-btn">확인</button>
+            <button class="confirm-btn" onclick="addNewIssue()">확인</button>
             <button class="cancel-btn" onclick="closeCreateIssueModal()">취소</button>
         </div>
     </div>
@@ -136,42 +133,101 @@
     <%-- 4. 페이지에 필요한 JS 파일들 --%>
     <%-- <script src="${pageContext.request.contextPath}/resources/js/common.js"></script> --%>
     <script>
-        // 모달 열기 함수 (새 이슈 생성)
-        function openCreateIssueModal() {
-            document.getElementById('createIssueModal').style.display = 'block';
-            document.getElementById('modalOverlay').style.display = 'block';
-            document.body.classList.add('modal-active');
-        }
+ // 모달 열기 함수 (새 이슈 생성)
+    function openCreateIssueModal() {
+        document.getElementById('createIssueModal').style.display = 'block';
+        document.getElementById('modalOverlay').style.display = 'block';
+        document.body.classList.add('modal-active');
+    }
 
-        // 모달 닫기 함수 (새 이슈 생성)
-        function closeCreateIssueModal() {
-            document.getElementById('createIssueModal').style.display = 'none';
-            document.getElementById('modalOverlay').style.display = 'none';
-            document.body.classList.remove('modal-active');
-        }
+    // 모달 닫기 함수 (새 이슈 생성)
+    function closeCreateIssueModal() {
+        document.getElementById('createIssueModal').style.display = 'none';
+        document.getElementById('modalOverlay').style.display = 'none';
+        document.body.classList.remove('modal-active');
+    }
 
-        // 오버레이 클릭 시 모달 닫기
-        document.getElementById('modalOverlay').addEventListener('click', closeCreateIssueModal);
+    // 오버레이 클릭 시 모달 닫기
+    document.getElementById('modalOverlay').addEventListener('click', closeCreateIssueModal);
 
-        // 검색 아이콘 클릭 시 입력 필드 포커스
-        document.querySelector('.search-bar .search-icon').addEventListener('click', function() {
-            document.querySelector('.search-bar input[type="text"]').focus();
-        });
+    // 검색 아이콘 클릭 시 입력 필드 포커스
+    document.querySelector('.search-bar .search-icon').addEventListener('click', function() {
+        document.querySelector('.search-bar input[type="text"]').focus();
+    });
 
-        // 사이드바 활성화 클래스 추가
-        document.addEventListener('DOMContentLoaded', function() {
-            var currentPath = window.location.pathname;
-            var sidebarLinks = document.querySelectorAll('.sidebar-menu li a');
+    // 사이드바 활성화 클래스 추가
+    document.addEventListener('DOMContentLoaded', function() {
+        var currentPath = window.location.pathname;
+        var sidebarLinks = document.querySelectorAll('.sidebar-menu li a');
 
-            sidebarLinks.forEach(function(link) {
-                var linkPath = link.getAttribute('href');
-                if (linkPath && currentPath.includes('/main/issue')) { // 현재 URL에 '/main/issue'가 포함되면
-                    if (linkPath.includes('ISSUE')) { // 해당 링크의 텍스트가 'ISSUE'인 경우 활성화
-                        link.parentElement.classList.add('active');
-                    }
+        sidebarLinks.forEach(function(link) {
+            var linkPath = link.getAttribute('href');
+            if (linkPath && currentPath.includes('/main/issue')) {
+                if (linkPath.includes('ISSUE')) {
+                    link.parentElement.classList.add('active');
                 }
-            });
+            }
         });
+    });
+
+    // 새 이슈를 추가하는 함수 (수정)
+    function addNewIssue() {
+        // 1. 모달에서 입력된 값을 가져오기
+        const issueName = document.getElementById('newIssueName').value;
+        const issueDescription = document.getElementById('newIssueDescription').value;
+        const status = document.getElementById('statusSelect').value;
+        const urgency = document.getElementById('urgencySelect').value;
+        const taskName = document.getElementById('taskNameSelect').value;
+        const taskId = "TSK-더미";
+        const assignee = "mimi";
+        
+        // 입력 값 유효성 검사 (모든 필드)
+        if (!issueName || !issueDescription || !status || !urgency || !taskName) {
+            alert('모든 필드를 입력해주세요.');
+            return;
+            
+        }
+
+        // 2. 임시 ID를 가진 새 이슈 객체 생성
+        const newIssueId = "ISU-" + new Date().getTime();
+        const newIssue = {
+            issueId: newIssueId,
+            issueName: issueName,
+            status: status,
+            urgency: urgency,
+            taskName: taskName,
+            taskId: taskId,
+            assignee: assignee
+        };
+		
+     	// 콘솔에 객체 내용 출력 (디버깅용)
+        console.log(newIssue);
+     
+        const newRow = `
+            <tr data-issue-id="${newIssue.issueId}">
+                <td><i class="status-icon fas fa-circle status-${newIssue.status.replace(' ', '')}"></i></td>
+                <td>
+                    <a href="issuelist/${newIssue.issueId}" class="issue-title-link">
+                        ${newIssue.issueName}
+                    </a>
+                </td>
+                <td><span class="status-badge ${newIssue.status.replace(' ', '')}-badge">${newIssue.status}</span></td>
+                <td>${newIssue.urgency}</td>
+                <td>${newIssue.assignee}</td>
+            </tr>
+        `;
+
+        // 4. 기존 테이블의 <tbody> 태그에 새 행을 맨 위에 추가
+        document.querySelector('.issue-table tbody').insertAdjacentHTML('afterbegin', newRow);
+
+        // 5. 모달 닫기 및 입력 필드 초기화
+        closeCreateIssueModal();
+        document.getElementById('newIssueName').value = '';
+        document.getElementById('newIssueDescription').value = '';
+        document.getElementById('statusSelect').value = '';
+        document.getElementById('urgencySelect').value = '';
+        document.getElementById('taskNameSelect').value = '';
+    }
     </script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+package com.Semicolon.service;
+
+import java.sql.SQLException;
+import java.util.List;
+
+import com.Semicolon.dto.IssueDto;
+
+public interface IssueService {
+	// 이슈 목록을 조회하는 메서드
+		List<IssueDto> getIssueList() throws SQLException;
+		
+		// 새 이슈를 등록하는 메서드
+		void createNewIssue(IssueDto issue) throws SQLException;
+	}
