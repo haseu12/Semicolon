@@ -1,105 +1,158 @@
 package com.Semicolon.dto;
 
-import java.util.List;
+import java.util.Date;
+import java.util.List; // List를 사용하기 위해 import 합니다.
 
 public class IssueDto {
     private String issueId;
-    private String issueName;
-    private String status; // '진행 중', '완료', '검토 중', '대기 중'
-    private String urgency; // 'Critical', 'High', 'Moderate', 'Minor'
-    private String taskName;
+    private String projectId;
+    private String issueTitle;
     private String issueContent;
-    private List<CommentDto> comments;
-    private String taskId; // 일감 ID (링크 이동 시 식별자용)
-    private String assignee;
+    private String taskId;
+    private String taskName;
+    private String issueStatus;
+    private String issueCreatorId;
+    private Date issueRegDate;
+    private Date issueModifyDate;
+    private Date issueDeleteDate;
+    private String issueManagerId;
+    private String issueUrgency;
+    
+    // 이 부분에 댓글 목록 필드를 추가합니다.
+    private List<ReplyDto> comments;
 
-    // 수정된 생성자
-    // 매개변수 순서를 오류 메시지에 맞춰 재정렬합니다.
-    public IssueDto(String issueId, String issueName, String status, String urgency,
-                    String taskName, String issueContent, String taskId, List<CommentDto> comments, String assignee) {
-        this.issueId = issueId;
-        this.issueName = issueName;
-        this.status = status;
-        this.urgency = urgency;
-        this.taskName = taskName;
-        this.issueContent = issueContent;
-        this.taskId = taskId; // taskId를 comments 앞에 위치시킵니다.
-        this.comments = comments;
-        this.assignee = assignee;
+    // 기본 생성자
+    public IssueDto() {
     }
 
-	// Getter와 Setter (생략)
-	public String getIssueId() {
-		return issueId;
-	}
+    // 모든 필드를 포함하는 생성자
+    public IssueDto(String issueId, String projectId, String issueTitle, String issueContent, String taskId, String taskName, String issueStatus, String issueCreatorId, Date issueRegDate, Date issueModifyDate, Date issueDeleteDate, String issueManagerId, String issueUrgency) {
+        this.issueId = issueId;
+        this.projectId = projectId;
+        this.issueTitle = issueTitle;
+        this.issueContent = issueContent;
+        this.taskId = taskId;
+        this.taskName = taskName;
+        this.issueStatus = issueStatus;
+        this.issueCreatorId = issueCreatorId;
+        this.issueRegDate = issueRegDate;
+        this.issueModifyDate = issueModifyDate;
+        this.issueDeleteDate = issueDeleteDate;
+        this.issueManagerId = issueManagerId;
+        this.issueUrgency = issueUrgency;
+    }
 
-	public void setIssueId(String issueId) {
-		this.issueId = issueId;
-	}
+    // Getter와 Setter
+    public String getIssueId() {
+        return issueId;
+    }
 
-	public String getIssueName() {
-		return issueName;
-	}
+    public void setIssueId(String issueId) {
+        this.issueId = issueId;
+    }
 
-	public void setIssueName(String issueName) {
-		this.issueName = issueName;
-	}
+    public String getProjectId() {
+        return projectId;
+    }
 
-	public String getStatus() {
-		return status;
-	}
+    public void setProjectId(String projectId) {
+        this.projectId = projectId;
+    }
 
-	public void setStatus(String status) {
-		this.status = status;
-	}
+    public String getIssueTitle() {
+        return issueTitle;
+    }
 
-	public String getUrgency() {
-		return urgency;
-	}
+    public void setIssueTitle(String issueTitle) {
+        this.issueTitle = issueTitle;
+    }
 
-	public void setUrgency(String urgency) {
-		this.urgency = urgency;
-	}
+    public String getIssueContent() {
+        return issueContent;
+    }
 
-	public String getTaskName() {
-		return taskName;
-	}
+    public void setIssueContent(String issueContent) {
+        this.issueContent = issueContent;
+    }
 
-	public void setTaskName(String taskName) {
-		this.taskName = taskName;
-	}
+    public String getTaskId() {
+        return taskId;
+    }
 
-	public String getIssueContent() {
-		return issueContent;
-	}
+    public void setTaskId(String taskId) {
+        this.taskId = taskId;
+    }
+    
+    public String getTaskName() {
+        return taskName;
+    }
 
-	public void setIssueContent(String issueContent) {
-		this.issueContent = issueContent;
-	}
+    public void setTaskName(String taskName) {
+        this.taskName = taskName;
+    }
 
-	public List<CommentDto> getComments() {
-		return comments;
-	}
+    public String getIssueStatus() {
+        return issueStatus;
+    }
 
-	public void setComments(List<CommentDto> comments) {
-		this.comments = comments;
-	}
+    public void setIssueStatus(String issueStatus) {
+        this.issueStatus = issueStatus;
+    }
 
-	// taskId에 대한 Getter 및 Setter (필수)
-	public String getTaskId() {
-		return taskId;
-	}
+    public String getIssueCreatorId() {
+        return issueCreatorId;
+    }
 
-	public void setTaskId(String taskId) {
-		this.taskId = taskId;
-	}
+    public void setIssueCreatorId(String issueCreatorId) {
+        this.issueCreatorId = issueCreatorId;
+    }
 
-	public String getAssignee() {
-		return assignee;
-	}
+    public Date getIssueRegDate() {
+        return issueRegDate;
+    }
 
-	public void setAssignee(String assignee) {
-		this.assignee = assignee;
-	}
-	
+    public void setIssueRegDate(Date issueRegDate) {
+        this.issueRegDate = issueRegDate;
+    }
+
+    public Date getIssueModifyDate() {
+        return issueModifyDate;
+    }
+
+    public void setIssueModifyDate(Date issueModifyDate) {
+        this.issueModifyDate = issueModifyDate;
+    }
+
+    public Date getIssueDeleteDate() {
+        return issueDeleteDate;
+    }
+
+    public void setIssueDeleteDate(Date issueDeleteDate) {
+        this.issueDeleteDate = issueDeleteDate;
+    }
+
+    public String getIssueManagerId() {
+        return issueManagerId;
+    }
+
+    public void setIssueManagerId(String issueManagerId) {
+        this.issueManagerId = issueManagerId;
+    }
+
+    public String getIssueUrgency() {
+        return issueUrgency;
+    }
+
+    public void setIssueUrgency(String issueUrgency) {
+        this.issueUrgency = issueUrgency;
+    }
+
+    // 새롭게 추가된 comments 필드에 대한 Getter와 Setter
+    public List<ReplyDto> getComments() {
+        return comments;
+    }
+
+    public void setComments(List<ReplyDto> comments) {
+        this.comments = comments;
+    }
 }

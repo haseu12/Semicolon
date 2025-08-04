@@ -4,229 +4,230 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>이슈 목록</title>
-    <%-- CSS 파일 로드: 순서가 중요합니다 (공통 -> 특정) --%>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/common.css"> <%-- 공통 레이아웃, 헤더, 푸터, 사이드바, 공통 모달 스타일 --%>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/issuelist.css"> <%-- 이슈 목록 페이지 전용 스타일 --%>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> <%-- 아이콘 라이브러리 --%>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이슈 목록</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/common.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/issuelist.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
 <body>
-    <%-- 1. 헤더 포함 --%>
-    <%@ include file="/WEB-INF/views/module/header.jsp" %>
+    <%@ include file="/WEB-INF/views/module/header.jsp" %>
 
-    <%-- 2. 메인 레이아웃 컨테이너 (사이드바 + 실제 콘텐츠) --%>
-    <div class="main-layout-container">
-        <%-- 2.1. 사이드바 포함 --%>
-        <jsp:include page="/WEB-INF/views/common/sidebar.jsp" />
+    <div class="main-layout-container">
+        <jsp:include page="/WEB-INF/views/common/sidebar.jsp" />
 
-        <%-- 2.2. 실제 페이지 콘텐츠 영역 --%>
-        <div class="main-content">
-            <h2 class="page-title">이슈</h2> <%-- "이슈" 페이지 제목 --%>
+        <div class="main-content">
+            <h2 class="page-title">이슈</h2>
 
-            <div class="content-area">
-                <div class="issue-controls">
-                    <div class="search-bar">
-                        <i class="fas fa-search search-icon"></i>
-                        <input type="text" placeholder="이슈 검색">
-                    </div>
-                    <button class="create-issue-btn" onclick="openCreateIssueModal()">
-                        <i class="fas fa-plus-circle"></i> 새 이슈
-                    </button>
-                </div>
+            <div class="content-area">
+                <div class="issue-controls">
+                    <div class="search-bar">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="searchInput" placeholder="이슈 검색" value="${searchQuery}">
+                    </div>
+                    <button class="create-issue-btn" onclick="openCreateIssueModal()">
+                        <i class="fas fa-plus-circle"></i> 새 이슈
+                    </button>
+                </div>
 
-                <div class="issue-list-container">
-                    <table class="issue-table">
-                        <thead>
-                            <tr>
-                                <th></th> <%-- 상태 아이콘을 위한 빈 열 --%>
-                                <th>이슈 명</th>
-                                <th>상태</th>
-                                <th>우선순위</th>
-                                <th>담당자</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <%-- JSTL 태그 사이의 불필요한 공백을 제거하여 Illegal text 오류를 해결했습니다 --%>
-                            <c:choose><c:when test="${not empty issueList}">
-                                <c:forEach var="issue" items="${issueList}">
-                                    <%-- IssueDto의 status 값을 기반으로 CSS 클래스 결정 --%>
-                                    <%-- 한글 상태명과 CSS 클래스명을 일치시켜야 함 (예: '진행 중' -> '진행중') --%>
-                                    <c:set var="statusClass" value="${issue.status.replace(' ', '')}" />
-                                    <c:set var="statusBadgeClass" value="${issue.status.replace(' ', '')}-badge" />
+                <div class="issue-list-container">
+                    <table class="issue-table">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>이슈 명</th>
+                                <th>상태</th>
+                                <th>우선순위</th>
+                                <th>담당자</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <c:choose><c:when test="${not empty issueList}">
+                                <c:forEach var="issue" items="${issueList}">
+                                    <c:set var="statusClass" value="${issue.issueStatus.replace(' ', '')}" />
+                                    <c:set var="statusBadgeClass" value="${issue.issueStatus.replace(' ', '')}-badge" />
+                                    <tr>
+                                        <td><i class="status-icon fas fa-circle ${statusClass}"></i></td>
+                                        <td>
+                                            <a href="${pageContext.request.contextPath}/main/issue/${issue.issueId}" class="issue-title-link">
+                                                ${issue.issueTitle}
+                                            </a>
+                                        </td>
+                                        <td><span class="status-badge ${statusBadgeClass}">${issue.issueStatus}</span></td>
+                                        <td>${issue.issueUrgency}</td>
+                                        <td>${issue.issueManagerId}</td>
+                                    </tr>
+                                </c:forEach>
+                            </c:when><c:otherwise>
+                                <tr><td colspan="5" style="text-align: center; padding: 20px;">등록된 이슈가 없습니다.</td></tr>
+                            </c:otherwise></c:choose>
+                        </tbody>
+                    </table>
+                </div>
 
-                                    <tr>
-                                        <td><i class="status-icon fas fa-circle ${statusClass}"></i></td>
-                                        <td>
-                                            <%-- ${issue.issueId}를 사용하여 상세 페이지 URL 생성 --%>
-                                            <a href="${pageContext.request.contextPath}/main/issuelist/${issue.issueId}" class="issue-title-link">
-                                                ${issue.issueName}
-                                            </a>
-                                        </td>
-                                        <td><span class="status-badge ${statusBadgeClass}">${issue.status}</span></td>
-                                        <td>${issue.urgency}</td>
-                                        <td>${issue.assignee}</td>
-                                    </tr>
-                                </c:forEach>
-                            </c:when><c:otherwise>
-                                <tr><td colspan="5" style="text-align: center; padding: 20px;">등록된 이슈가 없습니다.</td></tr>
-                            </c:otherwise></c:choose>
-                        </tbody>
-                    </table>
-                </div>
+            </div>
+        </div>
+    </div>
 
-            </div> <%-- /content-area --%>
-        </div> <%-- /main-content --%>
-    </div> <%-- /main-layout-container --%>
+    <div id="createIssueModal" class="modal">
+        <h2>새 이슈 생성</h2>
+        <div class="modal-content">
+            <label for="newIssueTitle">이슈 이름</label>
+            <input type="text" id="newIssueTitle" placeholder="이슈 제목을 입력하세요">
 
-    <%-- 새 이슈 생성 모달 HTML --%>
-    <div id="createIssueModal" class="modal">
-        <h2>새 이슈 생성</h2>
-        <div class="modal-content">
-            <label for="newIssueName">이슈 이름</label>
-            <input type="text" id="newIssueName" placeholder="이슈 제목을 입력하세요">
+            <label for="newIssueContent">이슈 설명</label>
+            <textarea id="newIssueContent" placeholder="상세 설명을 입력하세요"></textarea>
 
-            <label for="newIssueDescription">이슈 설명</label>
-            <textarea id="newIssueDescription" placeholder="상세 설명을 입력하세요"></textarea>
+            <label for="statusSelect">진행도</label>
+            <select id="statusSelect">
+                <option value="">선택</option>
+                <option value="진행 중">진행 중</option>
+                <option value="완료">완료</option>
+                <option value="검토 중">검토 중</option>
+                <option value="대기 중">대기 중</option>
+            </select>
 
-            <label for="statusSelect">진행도</label>
-            <select id="statusSelect">
-                <option value="">선택</option>
-                <option value="진행 중">진행 중</option>
-                <option value="완료">완료</option>
-                <option value="검토 중">검토 중</option>
-                <option value="대기 중">대기 중</option>
-            </select>
+            <label for="urgencySelect">우선순위</label>
+            <select id="urgencySelect">
+                <option value="">선택</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Minor">Minor</option>
+            </select>
 
-            <label for="urgencySelect">우선순위</label>
-            <select id="urgencySelect">
-                <option value="">선택</option>
-                <option value="Critical">Critical</option>
-                <option value="High">High</option>
-                <option value="Moderate">Moderate</option>
-                <option value="Minor">Minor</option>
-            </select>
+            <label for="taskNameSelect">일감이름</label>
+            <select id="taskNameSelect">
+                <option value="">선택</option>
+                <option value="Task-알파">Task-알파</option>
+                <option value="Task-베타">Task-베타</option>
+                <option value="Task-감마">Task-감마</option>
+                <option value="Task-델타">Task-델타</option>
+            </select>
+        </div>
+        <div class="modal-buttons">
+            <button class="confirm-btn" onclick="addNewIssue()">확인</button>
+            <button class="cancel-btn" onclick="closeCreateIssueModal()">취소</button>
+        </div>
+    </div>
+    <div id="modalOverlay" class="modal-overlay"></div>
 
-            <label for="taskNameSelect">일감이름</label>
-            <select id="taskNameSelect">
-                <option value="">선택</option>
-                <option value="Task-알파">Task-알파</option>
-                <option value="Task-베타">Task-베타</option>
-                <option value="Task-감마">Task-감마</option>
-                <option value="Task-델타">Task-델타</option>
-            </select>
-        </div>
-        <div class="modal-buttons">
-            <button class="confirm-btn" onclick="addNewIssue()">확인</button>
-            <button class="cancel-btn" onclick="closeCreateIssueModal()">취소</button>
-        </div>
-    </div>
-    <div id="modalOverlay" class="modal-overlay"></div>
+    <%@ include file="/WEB-INF/views/module/footer.jsp" %>
 
-    <%-- 3. 푸터 포함 --%>
-    <%@ include file="/WEB-INF/views/module/footer.jsp" %>
+    <script>
+        function openCreateIssueModal() {
+            document.getElementById('createIssueModal').style.display = 'block';
+            document.getElementById('modalOverlay').style.display = 'block';
+            document.body.classList.add('modal-active');
+        }
 
-    <%-- 4. 페이지에 필요한 JS 파일들 --%>
-    <script>
-        // 모달 열기 함수 (새 이슈 생성)
-        function openCreateIssueModal() {
-            document.getElementById('createIssueModal').style.display = 'block';
-            document.getElementById('modalOverlay').style.display = 'block';
-            document.body.classList.add('modal-active');
-        }
+        function closeCreateIssueModal() {
+            document.getElementById('createIssueModal').style.display = 'none';
+            document.getElementById('modalOverlay').style.display = 'none';
+            document.body.classList.remove('modal-active');
+        }
 
-        // 모달 닫기 함수 (새 이슈 생성)
-        function closeCreateIssueModal() {
-            document.getElementById('createIssueModal').style.display = 'none';
-            document.getElementById('modalOverlay').style.display = 'none';
-            document.body.classList.remove('modal-active');
-        }
+        document.getElementById('modalOverlay').addEventListener('click', closeCreateIssueModal);
 
-        // 오버레이 클릭 시 모달 닫기
-        document.getElementById('modalOverlay').addEventListener('click', closeCreateIssueModal);
+        // 검색 기능 JavaScript
+        const searchInput = document.getElementById('searchInput');
+        
+        searchInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                performSearch();
+            }
+        });
+        
+        document.querySelector('.search-bar .search-icon').addEventListener('click', function() {
+            performSearch();
+        });
 
-        // 검색 아이콘 클릭 시 입력 필드 포커스
-        document.querySelector('.search-bar .search-icon').addEventListener('click', function() {
-            document.querySelector('.search-bar input[type="text"]').focus();
-        });
+        function performSearch() {
+            const searchQuery = searchInput.value;
+            window.location.href = '${pageContext.request.contextPath}/main/issuelist?search=' + encodeURIComponent(searchQuery);
+        }
 
-        // 사이드바 활성화 클래스 추가
-        document.addEventListener('DOMContentLoaded', function() {
-            var currentPath = window.location.pathname;
-            var sidebarLinks = document.querySelectorAll('.sidebar-menu li a');
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const searchQuery = urlParams.get('search');
+            if (searchQuery) {
+                searchInput.value = searchQuery;
+            }
 
-            sidebarLinks.forEach(function(link) {
-                var linkPath = link.getAttribute('href');
-                if (linkPath && currentPath.includes('/main/issue')) {
-                    if (linkPath.includes('ISSUE')) {
-                        link.parentElement.classList.add('active');
-                    }
-                }
-            });
-        });
+            var currentPath = window.location.pathname;
+            var sidebarLinks = document.querySelectorAll('.sidebar-menu li a');
 
-        // 새 이슈를 추가하는 함수 (수정)
-        function addNewIssue() {
-            // 1. 모달에서 입력된 값을 가져오기
-            const issueName = document.getElementById('newIssueName').value;
-            const issueDescription = document.getElementById('newIssueDescription').value;
-            const status = document.getElementById('statusSelect').value;
-            const urgency = document.getElementById('urgencySelect').value;
-            const taskName = document.getElementById('taskNameSelect').value;
-            const taskId = "TSK-더미";
-            const assignee = "mimi";
+            sidebarLinks.forEach(function(link) {
+                var linkPath = link.getAttribute('href');
+                if (linkPath && currentPath.includes('/main/issuelist')) {
+                    if (linkPath.includes('ISSUE')) {
+                        link.parentElement.classList.add('active');
+                    }
+                }
+            });
+        });
 
-            // 입력 값 유효성 검사
-            if (!issueName || !issueDescription || !status || !urgency || !taskName) {
-                alert('모든 필드를 입력해주세요.');
-                return;
-            }
+        // 새 이슈를 추가하는 함수 (수정)
+        function addNewIssue() {
+            const issueTitle = document.getElementById('newIssueTitle').value;
+            const issueContent = document.getElementById('newIssueContent').value;
+            const issueStatus = document.getElementById('statusSelect').value;
+            const issueUrgency = document.getElementById('urgencySelect').value;
+            const taskName = document.getElementById('taskNameSelect').value;
+            const taskId = "TSK-더미";
+            const issueManagerId = "mimi";
 
-            // 2. 새 이슈 객체 생성
-            const newIssue = {
-                issueName: issueName,
-                issueDescription: issueDescription,
-                status: status,
-                urgency: urgency,
-                taskName: taskName,
-                taskId: taskId,
-                assignee: assignee
-            };
+        // 이전에 하드코딩한 projectId 값을 추가
+            const projectId = "PROJECT-001"; // 또는 동적으로 가져올 수 있는 값
+            
+            if (!issueTitle || !issueContent || !issueStatus || !issueUrgency || !taskName) {
+                alert('모든 필드를 입력해주세요.');
+                return;
+            }
 
-            // 3. fetch API를 사용하여 서버에 POST 요청 보내기
-            fetch('${pageContext.request.contextPath}/issuelist', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(newIssue)
-            })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('서버 응답이 실패했습니다.');
-                }
-                return response.json();
-            })
-            .then(data => {
-                console.log('이슈가 성공적으로 저장되었습니다:', data);
-                alert('이슈가 성공적으로 등록되었습니다!');
-                location.reload();
-            })
-            .catch(error => {
-                console.error('이슈 등록 중 오류 발생:', error);
-                alert('이슈 등록 중 오류가 발생했습니다. 콘솔을 확인해주세요.');
-            });
+            const newIssue = {
+                issueTitle: issueTitle,
+                issueContent: issueContent,
+                issueStatus: issueStatus,
+                issueUrgency: issueUrgency,
+                taskName: taskName,
+                taskId: taskId,
+                issueManagerId: issueManagerId,
+                projectId: projectId,
+                issueCreatorId: "user-001"
+            };
 
-            // 모달 닫기 및 입력 필드 초기화
-            closeCreateIssueModal();
-            document.getElementById('newIssueName').value = '';
-            document.getElementById('newIssueDescription').value = '';
-            document.getElementById('statusSelect').value = '';
-            document.getElementById('urgencySelect').value = '';
-            document.getElementById('taskNameSelect').value = '';
-        }
-    </script>
+            fetch('${pageContext.request.contextPath}/main/issuelist', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(newIssue)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('서버 응답이 실패했습니다.');
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('이슈가 성공적으로 저장되었습니다:', data);
+                alert(data.message);
+                location.reload();
+            })
+            .catch(error => {
+                console.error('이슈 등록 중 오류 발생:', error);
+                alert('이슈 등록 중 오류가 발생했습니다. 콘솔을 확인해주세요.');
+            });
+
+            closeCreateIssueModal();
+            document.getElementById('newIssueTitle').value = '';
+            document.getElementById('newIssueContent').value = '';
+            document.getElementById('statusSelect').value = '';
+            document.getElementById('urgencySelect').value = '';
+            document.getElementById('taskNameSelect').value = '';
+        }
+    </script>
 </body>
 </html>
