@@ -15,7 +15,7 @@
         <li><a href="#"><i class="fas fa-handshake"></i> MEETING</a></li>
         <li><a href="#"><i class="fas fa-chart-line"></i> BUDGET & PROGRESS</a></li>
         <li><a href="#"><i class="fas fa-file-alt"></i> REPORT</a></li>
-        <li><a href="#"><i class="fas fa-share-alt"></i> SHARE</a></li>
+        <!-- <li><a href="#"><i class="fas fa-share-alt"></i> SHARE</a></li> -->
     </ul>
 </div>
 

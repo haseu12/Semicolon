@@ -9,6 +9,7 @@
 		<typeAlias type="java.lang.Integer" alias="int"/>
 		
 		<typeAlias type="com.Semicolon.dto.IssueDto" alias="issue"/>
+		<typeAlias type="com.Semicolon.dto.CalendarDto" alias="Calendar"/>
 		
 	</typeAliases>
 </configuration>
