@@ -32,7 +32,7 @@ public class CalendarController {
 
     @GetMapping
     public ModelAndView calendarPage() {
-        return new ModelAndView("organization/calendar/calendar");
+        return new ModelAndView("organization/pms/calendar/calendar");
     }
 
     // 모든 일정 가져오기 (FullCalendar용)

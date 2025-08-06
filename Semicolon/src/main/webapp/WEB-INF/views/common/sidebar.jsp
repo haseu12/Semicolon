@@ -5,33 +5,42 @@
 <div class="sidebar-container">
     <ul class="sidebar-menu">
         <li><a href="#"><i class="fas fa-tasks"></i> TASK</a></li>
-        <li class="active">
+        <li>
             <a href="${pageContext.request.contextPath}/main/issuelist">
                 <i class="fas fa-bug"></i> ISSUE
             </a>
         </li>
         <li><a href="#"><i class="fas fa-chart-bar"></i> GANTT</a></li>
-        <li><a href="#"><i class="fas fa-calendar-alt"></i> CALENDAR</a></li>
+        <li>
+            <a href="${pageContext.request.contextPath}/main/calendar">
+                <i class="fas fa-calendar-alt"></i> CALENDAR
+            </a>
+        </li>
         <li><a href="#"><i class="fas fa-handshake"></i> MEETING</a></li>
         <li><a href="#"><i class="fas fa-chart-line"></i> BUDGET & PROGRESS</a></li>
         <li><a href="#"><i class="fas fa-file-alt"></i> REPORT</a></li>
-        <!-- <li><a href="#"><i class="fas fa-share-alt"></i> SHARE</a></li> -->
-    </ul>
+        </ul>
 </div>
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         var currentPath = window.location.pathname;
-        var sidebarLinks = document.querySelectorAll('.sidebar-menu li a');
+        var sidebarLinks = document.querySelectorAll('.sidebar-menu li');
 
-        sidebarLinks.forEach(function(link) {
-            var linkPath = link.getAttribute('href');
-            if (linkPath && currentPath.includes('/main/issuelist')) {
-                if (link.textContent.trim() === 'ISSUE' || linkPath === '${pageContext.request.contextPath}/main/issuelist') {
-                    link.parentElement.classList.add('active');
+        var calendarPath = '${pageContext.request.contextPath}/main/calendar';
+        var issuePath = '${pageContext.request.contextPath}/main/issuelist';
+
+        sidebarLinks.forEach(function(li) {
+            var link = li.querySelector('a');
+            if (link) {
+                var href = link.getAttribute('href');
+                if (href) {
+                	if (currentPath.endsWith(href)) {
+                        li.classList.add('active');
+                    } else {
+                        li.classList.remove('active');
+                    }
                 }
-            } else {
-                link.parentElement.classList.remove('active');
             }
         });
     });

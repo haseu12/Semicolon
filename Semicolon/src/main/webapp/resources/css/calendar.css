@@ -149,12 +149,61 @@
 }
 
 .fc-daygrid-event {
-    background-color: #6a1b9a;
-    border-color: #6a1b9a;
+    background-color: #ffeebb;
+    border-color: #ffeebb;
     font-size: 0.8em;
     font-weight: 500;
 }
 
 .fc-day-today {
     background-color: #f7e6ff !important;
+}
+
+.fc-button-primary {
+	background-color: #6a1b9a;
+	color: #fff;
+}
+
+.fc-today-button {
+	background-color: #f7e6ff !important;
+	color: #000 !important;
+	font-weight: bold !important;
+}
+
+.fc-daygrid-day-top {
+    position: relative;
+    /* 날짜와 이벤트 사이의 여백을 줘서 겹치지 않게 함 */
+    padding-bottom: 20px; 
+}
+
+.fc-daygrid-day-number {
+    /* 날짜 숫자를 상단에 고정 */
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    /* 일정이 날짜를 가리지 않도록 z-index 설정 */
+    z-index: 1; 
+}
+
+.btn.btn-primary {
+    background-color: #6A3CD7; /* 보라색 배경 */
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.btn.btn-primary .fas {
+    margin-right: 8px; /* 아이콘과 텍스트 사이 간격 */
+    font-size: 14px;
+}
+
+.btn.btn-primary:hover {
+    background-color: #552cb0; /* 호버 시 색상 변경 */
 }

@@ -50,7 +50,7 @@ public class ReplyController {
     
     // 댓글 삭제
     // URL: DELETE /main/issue/reply/{replyNumber}
-    @DeleteMapping("/issue/reply/{replyNumber}")
+    @DeleteMapping("/pms/issue/reply/{replyNumber}")
     @ResponseBody
     public Map<String, String> deleteReply(@PathVariable("replyNumber") int replyNumber) {
         Map<String, String> response = new HashMap<>();

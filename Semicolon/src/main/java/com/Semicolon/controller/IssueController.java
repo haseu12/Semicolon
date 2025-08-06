@@ -50,7 +50,7 @@ public class IssueController {
             model.addAttribute("errorMsg", "이슈 목록을 불러오는 중 오류가 발생했습니다.");
             return "errorPage";
         }
-        return "organization/issue/issuelist";
+        return "organization/pms/issue/issuelist";
     }
 
     // 새 이슈 등록 (POST /main/issuelist)
@@ -82,7 +82,7 @@ public class IssueController {
         }
 
         // JSP 파일 경로를 반환. WEB-INF/views/organization/issue/issuedetail.jsp
-        return "organization/issue/issuedetail";
+        return "organization/pms/issue/issuedetail";
     }
     
     @PutMapping("/issue/update")

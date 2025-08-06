@@ -139,15 +139,6 @@ a {
     box-shadow: 2px 0 5px rgba(0,0,0,0.2);
 }
 
-/* 'ISSUE' 메뉴를 이미지처럼 항상 활성화된 스타일로 보이게 함 */
-.sidebar-menu li:nth-child(2) a {
-    background-color: #9B99FF;
-    color: white;
-    border-radius: 0 20px 20px 0; /* 오른쪽만 둥글게 */
-    /* margin-right: -20px; */ /* 오른쪽 패딩 때문에 잘리는 부분 보정 */
-    box-shadow: 2px 0 5px rgba(0,0,0,0.2);
-}
-
 
 /* ==================================== */
 /* 5. Main Content Area Styles */
