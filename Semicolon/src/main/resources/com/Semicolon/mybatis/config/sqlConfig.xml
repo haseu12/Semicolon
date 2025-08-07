@@ -8,8 +8,9 @@
 		<typeAlias type="java.lang.String" alias="str"/>
 		<typeAlias type="java.lang.Integer" alias="int"/>
 		
-		<typeAlias type="com.Semicolon.dto.IssueDto" alias="issue"/>
-		<typeAlias type="com.Semicolon.dto.CalendarDto" alias="Calendar"/>
+		<typeAlias type="com.Semicolon.pms.dto.IssueDto" alias="issue"/>
+		<typeAlias type="com.Semicolon.pms.dto.CalendarDto" alias="Calendar"/>
+		<typeAlias type="com.Semicolon.org.dto.CreateOrgDTO" alias="CreateOrg"/>
 		
 	</typeAliases>
 </configuration>

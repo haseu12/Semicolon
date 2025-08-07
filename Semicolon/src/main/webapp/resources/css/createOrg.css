@@ -1,0 +1,144 @@
+@charset "UTF-8";
+/* org.jsp에 필요한 CSS 파일 링크 */
+/* <link rel="stylesheet" href="${pageContext.request.contextPath}/css/organization.css"> */
+
+/* 전체적인 메인 콘텐츠 영역 스타일 */
+.main-content {
+    background-color: #fafafa;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    min-height: 80vh;
+}
+
+/* 페이지 제목 스타일 */
+.page-title h2 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #6a1b9a;
+    padding-bottom: 10px;
+}
+
+/* 폼 컨테이너 스타일 */
+.org-create-form-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* 폼 그룹 및 레이블 */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+/* 입력 필드, 셀렉트, 텍스트에어리어 공통 스타일 */
+.form-group input[type="text"],
+.form-group select,
+.form-group textarea,
+.form-group input[type="date"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.form-group input[type="date"]:focus {
+    border-color: #6a1b9a;
+    box-shadow: 0 0 0 3px rgba(106, 27, 154, 0.2);
+    outline: none;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* 멤버 초대 필드 스타일 */
+.form-group #memberInvite {
+    margin-bottom: 10px;
+}
+
+/* 초대된 멤버 태그 컨테이너 */
+.invited-members {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* 개별 멤버 태그 스타일 */
+.invited-tag {
+    background-color: #e3dffc; /* sidebar active background color */
+    color: #6a1b9a;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.invited-tag .remove-member {
+    color: #6a1b9a;
+    margin-left: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* 폼 가로 정렬 (조직이름, 카테고리, 공개여부) */
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+/* 버튼 그룹 스타일 */
+.form-buttons {
+    margin-top: 30px;
+    text-align: right;
+}
+
+.form-buttons .confirm-btn,
+.form-buttons .cancel-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+    margin-left: 10px;
+}
+
+.form-buttons .confirm-btn {
+    background-color: #6a1b9a; /* 보라색 */
+    color: #fff;
+}
+
+.form-buttons .confirm-btn:hover {
+    background-color: #5b1584;
+}
+
+.form-buttons .cancel-btn {
+    background-color: #ccc;
+    color: #333;
+}
+
+.form-buttons .cancel-btn:hover {
+    background-color: #bbb;
+}
