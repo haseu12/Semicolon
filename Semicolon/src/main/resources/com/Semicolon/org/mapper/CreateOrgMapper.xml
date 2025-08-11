@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.Semicolon.org.mapper.CreateOrgMapper">
+<mapper namespace="com.Semicolon.org.dao.CreateOrgDAO">
 
     <insert id="createOrganization" parameterType="com.Semicolon.org.dto.CreateOrgDTO" useGeneratedKeys="true" keyProperty="orId">
         <selectKey keyProperty="orId" resultType="int" order="BEFORE">

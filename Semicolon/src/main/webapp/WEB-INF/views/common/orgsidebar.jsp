@@ -6,7 +6,7 @@
 <div class="sidebar-container">
     <ul class="sidebar-menu">
         <li>
-            <a href="${pageContext.request.contextPath}/main">
+            <a href="${pageContext.request.contextPath}/org/main">
                 <i class="fas fa-home"></i> MAIN
             </a>
         </li>
