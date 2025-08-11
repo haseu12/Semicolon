@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.Semicolon.org.dao.MemberDAO">
+
+    <!-- MemberDTO와 ENGINEER 테이블 컬럼을 매핑하기 위한 resultMap -->
+    <resultMap id="memberResultMap" type="com.Semicolon.org.dto.MemberDTO">
+        <id property="engId" column="ENG_ID"/>
+        <result property="userId" column="USERID"/>
+        <result property="gitHubAddress" column="GIT_HUB_ADDRESS"/>
+        <result property="major" column="MAJOR"/>
+        <result property="career" column="CAREER"/>
+        <result property="historyProject" column="HISTORY_PROJECT"/>
+        <result property="orId" column="OR_ID"/>
+    </resultMap>
+
+    <!-- 특정 조직 ID에 해당하는 모든 멤버 목록을 조회하는 SQL 쿼리 -->
+    <select id="selectMembersByOrId" parameterType="String" resultMap="memberResultMap">
+        SELECT
+            ENG_ID,
+            USERID,
+            GIT_HUB_ADDRESS,
+            MAJOR,
+            CAREER,
+            HISTORY_PROJECT,
+            OR_ID
+        FROM
+            ENGINEER
+        WHERE
+            OR_ID = #{orId}
+    </select>
+
+    <!-- 특정 멤버 ID에 해당하는 멤버를 삭제하는 SQL 쿼리 -->
+    <delete id="deleteMemberByEngId" parameterType="int">
+        DELETE FROM
+            ENGINEER
+        WHERE
+            ENG_ID = #{engId}
+    </delete>
+
+</mapper>

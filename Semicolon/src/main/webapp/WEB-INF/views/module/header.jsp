@@ -11,7 +11,7 @@
         </div>
         <div class="menu">
             <a href="${pageContext.request.contextPath}/community">COMMUNITY</a>
-            <a href="${pageContext.request.contextPath}/organization">ORGANIZATION</a>
+            <a href="${pageContext.request.contextPath}/org/main">ORGANIZATION</a>
             <a href="${pageContext.request.contextPath}/crowdfunding">CROWD FUNDING</a>
         </div>
     </div>
