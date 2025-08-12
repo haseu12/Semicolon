@@ -10,23 +10,6 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/common.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/member.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <style>
-        /* 상태 배지 스타일 */
-        .status-badge {
-            display: inline-block;
-            padding: 4px 8px;
-            border-radius: 12px;
-            font-size: 0.85em;
-            color: #fff;
-            font-weight: bold;
-        }
-        .status-active {
-            background-color: #28a745;
-        }
-        .status-away {
-            background-color: #ffc107;
-        }
-    </style>
 </head>
 <body>
     <%@ include file="/WEB-INF/views/module/header.jsp" %>
@@ -40,28 +23,45 @@
                     <h2>팀원 목록</h2>
                 </div>
                 
+                <!-- 검색 및 필터링 바 추가 -->
+                <div class="search-filter-bar">
+                    <input type="text" id="member-search" placeholder="팀원 검색...">
+                    <select id="role-filter">
+                        <option value="">역할 전체</option>
+                        <option value="PM">PM</option>
+                        <option value="DEVELOPER">개발자</option>
+                        <option value="DESIGNER">디자이너</option>
+                    </select>
+                    <select id="status-filter">
+                        <option value="">상태 전체</option>
+                        <option value="active">활동중</option>
+                        <option value="away">휴식</option>
+                    </select>
+                </div>
+
                 <table class="member-list-table">
                     <thead>
                         <tr>
                             <th>아이디</th>
+                            <th>닉네임</th>
                             <th>역할</th>
-                            <th>활동분야</th>
+                            <th>전공</th>
                             <th>상태</th>
+                            <!-- PM에게만 보이는 관리 기능 열 -->
+                            <c:if test="${sessionScope.currentUser.memberRole eq 'PM'}">
+                                <th>관리</th>
+                            </c:if>
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- 컨트롤러에서 전달받은 멤버 목록을 JSTL을 사용하여 출력합니다. -->
                         <c:forEach var="member" items="${members}">
                             <tr>
-                                <!-- DTO 필드명에 맞게 userId로 수정 -->
                                 <td><a href="#">${member.userId}</a></td>
-                                <!-- DTO 필드명에 맞게 memberRole로 수정 -->
+                                <td>${member.userId}</td>
                                 <td>${member.memberRole}</td>
-                                <!-- DTO 필드명에 맞게 major로 수정 -->
                                 <td>${member.major}</td>
                                 <td>
                                     <c:choose>
-                                        <!-- DTO 필드명에 맞게 status로 수정 -->
                                         <c:when test="${member.status eq 'active'}">
                                             <span class="status-badge status-active">활동중</span>
                                         </c:when>
@@ -69,10 +69,24 @@
                                             <span class="status-badge status-away">휴식</span>
                                         </c:when>
                                         <c:otherwise>
-                                            <span class="status-badge">알 수 없음</span>
+                                            <span class="status-badge status-unknown">알 수 없음</span>
                                         </c:otherwise>
                                     </c:choose>
                                 </td>
+                                <!-- PM에게만 보이는 관리 기능 버튼들 -->
+                                <c:if test="${sessionScope.currentUser.memberRole eq 'PM'}">
+                                    <td class="member-actions">
+                                        <!-- 역할 변경 드롭다운 -->
+                                        <select onchange="changeMemberRole('${member.userId}', this.value)">
+                                            <option value="" disabled selected>역할 변경</option>
+                                            <option value="PM">PM</option>
+                                            <option value="DEVELOPER">개발자</option>
+                                            <option value="DESIGNER">디자이너</option>
+                                        </select>
+                                        <!-- 추방 버튼 -->
+                                        <button onclick="kickMember('${member.userId}')">추방</button>
+                                    </td>
+                                </c:if>
                             </tr>
                         </c:forEach>
                     </tbody>
@@ -81,5 +95,20 @@
         </div>
     </div>
     <%@ include file="/WEB-INF/views/module/footer.jsp" %>
+    <script>
+        // 권한에 따른 기능 실행 함수 (실제 로직은 서버와 통신해야 합니다)
+        function changeMemberRole(userId, newRole) {
+            if (confirm(`'${userId}' 님의 역할을 '${newRole}'(으)로 변경하시겠습니까?`)) {
+                console.log(`Sending request to change role of ${userId} to ${newRole}`);
+                // 여기에 AJAX 요청 또는 폼 제출 로직을 추가
+            }
+        }
+        function kickMember(userId) {
+            if (confirm(`'${userId}' 님을 팀에서 추방하시겠습니까?`)) {
+                console.log(`Sending request to kick out ${userId}`);
+                // 여기에 AJAX 요청 또는 폼 제출 로직을 추가
+            }
+        }
+    </script>
 </body>
 </html>
