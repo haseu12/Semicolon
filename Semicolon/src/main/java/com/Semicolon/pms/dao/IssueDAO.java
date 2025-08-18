@@ -2,12 +2,15 @@
 
 package com.Semicolon.pms.dao;
 
-import com.Semicolon.pms.dto.IssueDto;
-import com.Semicolon.command.PageMaker;
 import java.sql.SQLException;
 import java.util.List;
+
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import com.Semicolon.command.PageMaker;
+import com.Semicolon.pms.dto.IssueDto;
+@Mapper
 public interface IssueDAO {
     // 특정 프로젝트의 이슈를 페이징 및 검색 조건에 따라 조회
     List<IssueDto> getIssueListByProjectId(@Param("pageMaker") PageMaker pageMaker) throws SQLException;

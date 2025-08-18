@@ -3,8 +3,10 @@ package com.Semicolon.pms.dao;
 import java.sql.SQLException;
 import java.util.List;
 
-import com.Semicolon.pms.dto.CalendarDto;
+import org.apache.ibatis.annotations.Mapper;
 
+import com.Semicolon.pms.dto.CalendarDto;
+@Mapper
 public interface CalendarDAO {
     void insertCalendar(CalendarDto calendarDto) throws SQLException;
     List<CalendarDto> getAllCalendars() throws SQLException;

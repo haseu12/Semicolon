@@ -2,9 +2,39 @@
 <beans xmlns="http://www.springframework.org/schema/beans"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:c="http://www.springframework.org/schema/c"
 	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
 		http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
 	
-	<context:component-scan base-package="com.Semicolon.pms.service,com.Semicolon.org.service" />
+	<!-- 1. Service 패키지 자동 스캔 -->
+	<!-- [수정됨] Bean 충돌을 막기 위해 cmnt.service 패키지를 스캔 대상에서 제외했습니다. -->
+	<context:component-scan base-package="com.Semicolon.pms.service, com.Semicolon.org.service" />
 	
+	
+	<!-- 2. 기타 Bean 등록 -->
+	<bean id="picturePath" class="java.lang.String" c:value="${savePath.member.picture}" />
+	<bean id="summernotePath" class="java.lang.String" c:value="${savePath.summernote.image}" />
+	<bean id="logSavedPath" class="java.lang.String" c:value="${savePath.log.files}" />
+	
+	<!-- 
+		[수정됨] 
+		팀원에게서 가져온 cmnt 패키지의 DAO들을 수동으로 등록합니다.
+		(MyBatis 스캔이 제대로 동작하지 않는 문제에 대한 해결책입니다.)
+	-->
+	<bean id="memberDAO" class="com.Semicolon.cmnt.dao.MemberDAOImpl" c:session-ref="sqlSession" />
+	<bean id="boardDAO" class="com.Semicolon.cmnt.dao.BoardDAOImpl" c:session-ref="sqlSession" />
+	<bean id="replyDAO" class="com.Semicolon.cmnt.dao.ReplyDAOImpl" c:session-ref="sqlSession" />
+	<bean id="engineerDAO" class="com.Semicolon.cmnt.dao.EngineerDAOImpl" c:session-ref="sqlSession" />
+	<bean id="recruit_boardDAO" class="com.Semicolon.cmnt.dao.Recruit_BoardDAOImpl" c:session-ref="sqlSession" />
+
+	<!-- 
+		팀원에게서 가져온 cmnt 패키지의 Service들을 모두 수동으로 등록합니다.
+		이제 이 Bean들은 자동 스캔되지 않으므로 충돌이 발생하지 않습니다.
+	-->
+	<bean id="recruit_boardService" class="com.Semicolon.cmnt.service.Recruit_BoardServiceImpl" c:recruit_boardDAO-ref="recruit_boardDAO" c:summernotePath-ref="summernotePath" c:replyDAO-ref="replyDAO" />
+	<bean id="engineerService" class="com.Semicolon.cmnt.service.EngineerServiceImpl" c:engineerDAO-ref="engineerDAO" />
+	<bean id="replyService" class="com.Semicolon.cmnt.service.ReplyServiceImpl" c:replyDAO-ref="replyDAO" />
+	<bean id="boardService" class="com.Semicolon.cmnt.service.BoardServiceImpl" c:boardDAO-ref="boardDAO" c:summernotePath-ref="summernotePath" c:replyDAO-ref="replyDAO" />
+	<bean id="memberService" class="com.Semicolon.cmnt.service.MemberServiceImpl" c:memberDAO-ref="memberDAO" />
+
 </beans>

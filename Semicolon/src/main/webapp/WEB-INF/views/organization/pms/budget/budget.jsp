@@ -19,7 +19,7 @@
 
     <div class="main-layout-container">
         <%-- 기존 프로젝트의 사이드바 모듈을 포함합니다. --%>
-        <jsp:include page="/WEB-INF/views/common/sidebar.jsp" />
+        <jsp:include page="/WEB-INF/views/commons/sidebar.jsp" />
 
         <div class="main-content">
             <h2 class="page-title">예산 / 진행률</h2>

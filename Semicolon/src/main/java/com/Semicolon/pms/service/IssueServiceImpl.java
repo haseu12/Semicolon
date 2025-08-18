@@ -1,5 +1,3 @@
-// src/main/java/com/Semicolon/pms/service/IssueServiceImpl.java
-
 package com.Semicolon.pms.service;
 
 import java.sql.SQLException;
@@ -10,9 +8,9 @@ import org.springframework.stereotype.Service;
 
 import com.Semicolon.command.PageMaker;
 import com.Semicolon.pms.dao.IssueDAO;
-import com.Semicolon.pms.dao.ReplyDAO;
+import com.Semicolon.pms.dao.IssueReplyDAO;
 import com.Semicolon.pms.dto.IssueDto;
-import com.Semicolon.pms.dto.ReplyDto;
+import com.Semicolon.pms.dto.IssueReplyDTO;
 
 @Service("issueService")
 public class IssueServiceImpl implements IssueService {
@@ -21,28 +19,22 @@ public class IssueServiceImpl implements IssueService {
     private IssueDAO issueDAO;
     
     @Autowired
-    private ReplyDAO replyDAO;
+    private IssueReplyDAO issueReplyDAO;
 
     @Override
     public List<IssueDto> getIssueListByProjectId(String projectId, PageMaker pageMaker) throws SQLException {
-        // PageMaker 객체에 projectId를 설정하여 DAO로 전달
         pageMaker.setProjectId(projectId);
-        
         return issueDAO.getIssueListByProjectId(pageMaker);
-        
     }
     
     @Override
     public int getTotalCountByProjectId(String projectId, PageMaker pageMaker) throws SQLException {
-        // PageMaker 객체에 projectId를 설정하여 DAO로 전달
         pageMaker.setProjectId(projectId);
         return issueDAO.getTotalCountByProjectId(pageMaker);
     }
     
-    // IssueController에서 호출하는 getTotalCount() 메서드 구현
     @Override
     public int getTotalCount(PageMaker pageMaker) throws SQLException {
-       
         return issueDAO.getTotalCountByProjectId(pageMaker);
     }
     
@@ -53,12 +45,11 @@ public class IssueServiceImpl implements IssueService {
     
     @Override
     public IssueDto getIssueById(String issueId) throws SQLException {
-        // 1. 이슈 정보를 먼저 가져옵니다.
         IssueDto issue = issueDAO.getIssueById(issueId);
 
-        // 2. 이슈 정보가 존재하면 해당 이슈의 댓글 목록을 가져와서 Dto에 설정합니다.
         if (issue != null) {
-            List<ReplyDto> replies = replyDAO.getRepliesByIssueId(issueId);
+            // 새로운 DAO와 DTO를 사용하여 댓글 목록을 가져옵니다.
+            List<IssueReplyDTO> replies = issueReplyDAO.selectRepliesByIssueId(issueId);
             issue.setComments(replies);
         }
 
@@ -72,7 +63,9 @@ public class IssueServiceImpl implements IssueService {
     
     @Override
     public void deleteIssue(String issueId) throws SQLException {
-        replyDAO.deleteRepliesByIssueId(issueId);
+        // 이슈에 속한 모든 댓글을 먼저 삭제합니다.
+        issueReplyDAO.deleteAllRepliesByIssueId(issueId);
+        // 그 다음 이슈를 삭제합니다.
         issueDAO.deleteIssue(issueId);
     }
 }

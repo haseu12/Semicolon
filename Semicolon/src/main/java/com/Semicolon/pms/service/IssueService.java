@@ -1,5 +1,3 @@
-// src/main/java/com/Semicolon/pms/service/IssueService.java
-
 package com.Semicolon.pms.service;
 
 import com.Semicolon.pms.dto.IssueDto;

@@ -1,39 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 사용자분이 지정하신 CreateOrgDAO 인터페이스의 네임스페이스를 사용합니다. -->
 <mapper namespace="com.Semicolon.org.dao.CreateOrgDAO">
 
+    <!--
+        안전한 조직 생성을 위한 쿼리입니다.
+        useGeneratedKeys="true"와 keyProperty="orId"를 사용하여
+        OR_ID 시퀀스에서 생성된 값을 DTO의 orId 필드에 담아줍니다.
+        이렇게 하면 다음 쿼리에서 안전하게 이 값을 재사용할 수 있습니다.
+    -->
     <insert id="createOrganization" parameterType="com.Semicolon.org.dto.CreateOrgDTO" useGeneratedKeys="true" keyProperty="orId">
+        <!-- DB에서 자동 생성된 OR_ID를 DTO의 orId 필드에 다시 담아줍니다. -->
         <selectKey keyProperty="orId" resultType="int" order="BEFORE">
-            SELECT ORGANIZATION_SEQ.NEXTVAL FROM DUAL
+            SELECT OR_ID_SEQ.NEXTVAL FROM DUAL
         </selectKey>
         INSERT INTO ORGANIZATION (
             OR_ID,
             OR_NAME,
+            OR_CATEGORY,
             OR_CREATE_DATE,
             OR_INTRODUCE,
             OR_IS_PUBLIC,
-            MEMBER_ID,
-            MEMBER_ROLE
+            OR_PROJECT,
+            OR_LINK_ADDRESS,
+            OR_MANAGER_ID
         ) VALUES (
             #{orId},
             #{orName},
+            #{orCategory},
             SYSDATE,
             #{orIntroduce},
             #{orIsPublic},
-            #{memberId},
-            #{memberRole}
+            #{orProject},
+            #{orLinkAddress},
+            #{orManagerId}
         )
     </insert>
-    
-    <insert id="insertInvitedMember" parameterType="map">
+
+    <!-- ORG_MEMBER 테이블에 조직을 생성한 멤버를 등록합니다. -->
+    <insert id="insertOrgMember" parameterType="com.Semicolon.org.dto.CreateOrgDTO">
+        INSERT INTO ORG_MEMBER (
+            OR_ID,
+            MEMBER_ID,
+            MEMBER_ROLE,
+            MEMBER_STATUS
+        ) VALUES (
+            <!-- 바로 위 createOrganization 쿼리에서 저장된 orId를 사용합니다. -->
+            #{orId},
+            #{memberId},
+            #{memberRole},
+            #{memberStatus}
+        )
+    </insert>
+
+    <!-- ORGANIZATION_INVITATION 테이블에 초대 정보를 삽입합니다. -->
+    <insert id="insertInvitation" parameterType="map">
         INSERT INTO ORGANIZATION_INVITATION (
             OR_ID,
             MEMBER_ID,
             INVITE_STATUS
         ) VALUES (
+            <!-- 바로 위 createOrganization 쿼리에서 저장된 orId를 사용합니다. -->
             #{orId},
             #{memberId},
             '초대됨'
         )
     </insert>
+
 </mapper>

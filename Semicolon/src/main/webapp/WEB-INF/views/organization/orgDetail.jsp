@@ -15,7 +15,7 @@
     <%@ include file="/WEB-INF/views/module/header.jsp" %>
     <div class="main-layout-container">
         <!-- orgsidebar.jsp를 재사용하여 기존 사이드바를 포함 -->
-        <jsp:include page="/WEB-INF/views/common/orgsidebar.jsp" />
+        <jsp:include page="/WEB-INF/views/commons/orgsidebar.jsp" />
 
         <div class="main-content">
             <div class="page-title-container">

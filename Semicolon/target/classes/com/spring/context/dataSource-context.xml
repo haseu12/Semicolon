@@ -2,27 +2,43 @@
 <beans xmlns="http://www.springframework.org/schema/beans"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xmlns:mybatis-spring="http://mybatis.org/schema/mybatis-spring"
-	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
-		http://mybatis.org/schema/mybatis-spring http://mybatis.org/schema/mybatis-spring.xsd">
+	xmlns:p="http://www.springframework.org/schema/p"
+	xsi:schemaLocation="http://mybatis.org/schema/mybatis-spring http://mybatis.org/schema/mybatis-spring.xsd
+		http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
 	
-	<bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
-		<property name="driverClassName" value="oracle.jdbc.driver.OracleDriver" />
-		<property name="url" value="jdbc:oracle:thin:@localhost:1521:XE" />
-		<property name="username" value="SEMICOLON" />
-		<property name="password" value="semicolon" />
-	</bean>
+	<!-- 1. DataSource -->
+	<bean id="dataSource"
+	    class="org.apache.commons.dbcp2.BasicDataSource"
+	    p:driverClassName="oracle.jdbc.driver.OracleDriver"
+	    p:url="jdbc:oracle:thin:@localhost:1521:XE"
+	    p:username="SEMICOLON"
+	    p:password="semicolon"
+	/>
 	
+	<!-- 2. SqlSessionFactory -->
 	<bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
 		<property name="dataSource" ref="dataSource" />
 		<property name="configLocation" value="classpath:com/Semicolon/mybatis/config/sqlConfig.xml" />
-		<property name="mapperLocations" value="classpath:com/Semicolon/*/mapper/*Mapper.xml" />
-		<property name="typeAliasesPackage" value="com.Semicolon.command, com.Semicolon.pms.dto" />
+		<property name="mapperLocations" value="classpath*:com/Semicolon/**/mapper/*Mapper.xml" />
+		<property name="typeAliasesPackage" value="com.Semicolon.pms.dto, com.Semicolon.org.dto, com.Semicolon.cmnt.dto, com.Semicolon.cmnt.command" />
 	</bean>
 	
+	<!-- 3. SqlSessionTemplate -->
 	<bean id="sqlSession" class="org.mybatis.spring.SqlSessionTemplate">
 		<constructor-arg ref="sqlSessionFactory" />
 	</bean>
+
+	<!-- 4. TransactionManager -->
+	<bean id="transactionManager"
+		class="org.springframework.jdbc.datasource.DataSourceTransactionManager"
+		p:dataSource-ref="dataSource"
+	/>
 	
-	<mybatis-spring:scan base-package="com.Semicolon.*.dao"/>
-	
+	<!-- 
+		[수정됨] 
+		모든 DAO를 자동으로 찾도록 mybatis-spring:scan 설정을 복원하고 단순화했습니다.
+		이제 수동으로 DAO를 하나씩 추가할 필요가 없습니다.
+	-->
+	<mybatis-spring:scan base-package="com.Semicolon" annotation="org.apache.ibatis.annotations.Mapper" />
+
 </beans>

@@ -3,6 +3,8 @@ package com.Semicolon.org.dao;
 import com.Semicolon.org.dto.OrgDetailDTO;
 import java.util.List;
 
+import org.apache.ibatis.annotations.Mapper;
+@Mapper
 public interface OrgDetailDAO {
     
     OrgDetailDTO selectOrgDetailByOrId(String orId);

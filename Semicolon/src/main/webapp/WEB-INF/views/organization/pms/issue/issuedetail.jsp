@@ -18,7 +18,7 @@
 	<%@ include file="/WEB-INF/views/module/header.jsp"%>
 
 	<div class="main-layout-container">
-		<jsp:include page="/WEB-INF/views/common/sidebar.jsp" />
+		<jsp:include page="/WEB-INF/views/commons/sidebar.jsp" />
 
 		<div class="main-content">
 			<div class="page-header">
@@ -76,7 +76,7 @@
 									<div class="comment-item">
 										<span class="comment-author">${reply.userId}</span> <span
 											class="comment-time">${reply.regDate}</span>
-										<button class="comment-options-btn" onclick="deleteReply('${reply.replyNumber}')">
+										<button class="comment-options-btn" onclick="deleteIssueReply('${reply.replyNumber}')">
 											<i class="fas fa-ellipsis-h"></i>
 										</button>
 										<p class="comment-text">${reply.replyContent}</p>
@@ -164,57 +164,57 @@
 			});
 			
 			// 댓글 추가 기능 이벤트 리스너
-            const addReplyBtn = document.getElementById('addReplyBtn');
-            const replyContentInput = document.getElementById('replyContentInput');
+			const addReplyBtn = document.getElementById('addReplyBtn');
+			const replyContentInput = document.getElementById('replyContentInput');
 
-            if(addReplyBtn) {
-                addReplyBtn.addEventListener('click', function() {
-                    const replyContent = replyContentInput.value.trim();
-                    const issueId = "${issue.issueId}";
-                    const userId = "loggedInUser"; // TODO: 실제 로그인된 사용자 ID로 변경 필요
+			if(addReplyBtn) {
+				addReplyBtn.addEventListener('click', function() {
+					const replyContent = replyContentInput.value.trim();
+					const issueId = "${issue.issueId}";
+					// const userId = "loggedInUser"; // TODO: 실제 로그인된 사용자 ID로 변경 필요
 
-                    if (replyContent.length === 0) {
-                        alert("댓글 내용을 입력해주세요.");
-                        return;
-                    }
-                    
-                    const newReplyData = {
-                    	    bno: issueId,
-                    	    userId: userId,
-                    	    replyContent: replyContent,
-                    	    engId: "", // 또는 실제 값
-                    	    groupId: "" // 또는 실제 값
-                    	};
+					if (replyContent.length === 0) {
+						alert("댓글 내용을 입력해주세요.");
+						return;
+					}
+					
+					const newReplyData = {
+						issueId: issueId,
+						replyContent: replyContent
+					};
 
-                    fetch('${pageContext.request.contextPath}/main/reply', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify(newReplyData)
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.message) {
-                            alert(data.message);
-                            replyContentInput.value = ''; // 입력창 비우기
-                            window.location.reload(); // 댓글 목록 갱신을 위해 페이지 새로고침
-                        } else {
-                            alert(data.error || "댓글 추가 중 오류가 발생했습니다.");
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        alert("댓글 추가 중 오류가 발생했습니다.");
-                    });
-                });
-            }
+					fetch('${pageContext.request.contextPath}/replies/issue', {
+						method: 'POST',
+						headers: {
+							'Content-Type': 'application/json'
+						},
+						body: JSON.stringify(newReplyData)
+					})
+					.then(response => {
+                        if (!response.ok) { throw new Error('서버 응답 오류'); }
+                        return response.json();
+                    })
+					.then(data => {
+						if (data.message) {
+							alert(data.message);
+							replyContentInput.value = ''; // 입력창 비우기
+							window.location.reload(); // 댓글 목록 갱신을 위해 페이지 새로고침
+						} else {
+							alert(data.error || "댓글 추가 중 오류가 발생했습니다.");
+						}
+					})
+					.catch(error => {
+						console.error('Error:', error);
+						alert("댓글 추가 중 오류가 발생했습니다.");
+					});
+				});
+			}
 		});
 
 		// 댓글 삭제 함수 추가
-		function deleteReply(replyNumber) {
+		function deleteIssueReply(replyNumber) {
 			if (confirm('정말로 이 댓글을 삭제하시겠습니까?')) {
-				fetch('${pageContext.request.contextPath}/main/issue/reply/' + replyNumber, {
+				fetch('${pageContext.request.contextPath}/replies/issue/' + replyNumber, {
 					method: 'DELETE'
 				})
 				.then(response => {
@@ -224,8 +224,12 @@
 					return response.json();
 				})
 				.then(data => {
-					alert(data.message);
-					window.location.reload(); // 댓글 삭제 후 페이지 새로고침
+                    if(data.message) {
+					    alert(data.message);
+					    window.location.reload(); // 댓글 삭제 후 페이지 새로고침
+                    } else {
+                        alert(data.error || "댓글 삭제 실패");
+                    }
 				})
 				.catch(error => {
 					console.error('Error:', error);
