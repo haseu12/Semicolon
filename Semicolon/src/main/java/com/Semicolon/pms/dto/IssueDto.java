@@ -9,7 +9,7 @@ public class IssueDto {
     private String issueTitle;
     private String issueContent;
     private String taskId;
-    private String taskName;
+    private String taskTilte;
     private String issueStatus;
     private String issueCreatorId;
     private Date issueRegDate;
@@ -32,7 +32,7 @@ public class IssueDto {
         this.issueTitle = issueTitle;
         this.issueContent = issueContent;
         this.taskId = taskId;
-        this.taskName = taskName;
+        this.taskTilte = taskTilte;
         this.issueStatus = issueStatus;
         this.issueCreatorId = issueCreatorId;
         this.issueRegDate = issueRegDate;
@@ -84,11 +84,11 @@ public class IssueDto {
     }
     
     public String getTaskName() {
-        return taskName;
+        return taskTilte;
     }
 
     public void setTaskName(String taskName) {
-        this.taskName = taskName;
+        this.taskTilte = taskName;
     }
 
     public String getIssueStatus() {

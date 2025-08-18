@@ -2,110 +2,137 @@ package com.Semicolon.pms.controller;
 
 import java.sql.SQLException;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam; // RequestParam import 추가
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.Semicolon.pms.dto.IssueDto;
 import com.Semicolon.pms.service.IssueService;
+import com.Semicolon.command.PageMaker;
 
 @Controller
-@RequestMapping("/main")
+@RequestMapping("/main/project")
 public class IssueController {
 
     @Autowired
     private IssueService issueService;
 
-    // 이슈 목록 페이지 (GET /main/issuelist)
-    // 검색 기능을 추가하여 searchQuery 파라미터를 받습니다.
-    @GetMapping("/issuelist")
-    public String getIssueList(@RequestParam(value = "search", required = false) String searchQuery, Model model) {
+    // Issue list page
+    @GetMapping("/{projectId}/issuelist")
+    public String getIssueList(@PathVariable("projectId") String projectId,
+                               @RequestParam(value = "page", defaultValue = "1") int page,
+                               @RequestParam(value = "perPageNum", defaultValue = "10") int perPageNum,
+                               Model model) {
+        
+        System.out.println("------------------ Debugging Start ------------------");
+        System.out.println("projectId received from URL: " + projectId);
+        System.out.println("Current page: " + page);
+        System.out.println("Items per page: " + perPageNum);
+        System.out.println("----------------------------------------------");
+
         try {
-            List<IssueDto> issueList;
+            // Create and initialize PageMaker object
+            PageMaker pageMaker = new PageMaker();
+            pageMaker.setProjectId(projectId);
+            pageMaker.setPage(page);
+            pageMaker.setPerPageNum(perPageNum);
 
-            if (searchQuery != null && !searchQuery.isEmpty()) {
-                // 검색어가 있을 경우, 검색 로직을 수행
-                issueList = issueService.getIssueListBySearch(searchQuery);
-                model.addAttribute("searchQuery", searchQuery); // 검색어 값을 뷰로 전달
-            } else {
-                // 검색어가 없을 경우, 전체 목록을 조회
-                issueList = issueService.getIssueList();
-            }
-
+            // Get total issue count
+            int totalCount = issueService.getTotalCountByProjectId(pageMaker.getProjectId(), pageMaker);
+            
+            // Set total count in PageMaker (calculates pagination)
+            pageMaker.setTotalCount(totalCount);
+            
+            // Get issue list for the current page
+            List<IssueDto> issueList = issueService.getIssueListByProjectId(pageMaker.getProjectId(), pageMaker);
+            
+            // Add data to the model
             model.addAttribute("issueList", issueList);
+            model.addAttribute("pageMaker", pageMaker);
+            model.addAttribute("projectId", projectId);
+
         } catch (SQLException e) {
             e.printStackTrace();
-            model.addAttribute("errorMsg", "이슈 목록을 불러오는 중 오류가 발생했습니다.");
+            model.addAttribute("errorMsg", "An error occurred while loading the issue list.");
             return "errorPage";
         }
         return "organization/pms/issue/issuelist";
     }
 
-    // 새 이슈 등록 (POST /main/issuelist)
-    @PostMapping("/issuelist")
+    // New issue creation (POST /main/project/{projectId}/issues)
+    @PostMapping("/{projectId}/issues")
     @ResponseBody
-    public Map<String, String> createIssue(@RequestBody IssueDto newIssue) {
+    public Map<String, Object> createIssue(@PathVariable("projectId") String projectId,
+                                           @RequestBody IssueDto newIssue) {
+        Map<String, Object> response = new HashMap<>();
         try {
+            newIssue.setProjectId(projectId);
             issueService.createNewIssue(newIssue);
-            return Collections.singletonMap("message", "새 이슈가 성공적으로 등록되었습니다.");
+            response.put("status", "success");
+            response.put("message", "New issue successfully created.");
         } catch (SQLException e) {
             e.printStackTrace();
-            return Collections.singletonMap("error", "이슈 등록 중 오류가 발생했습니다.");
+            response.put("status", "error");
+            response.put("message", "An error occurred while creating the issue.");
         }
+        return response;
     }
     
-    // =========================================================================
-    // 추가된 코드: 이슈 상세 페이지를 보여주는 메소드
-    // =========================================================================
-    @GetMapping("/issue/{issueId}")
+    // Issue detail page (GET /main/project/{projectId}/issuelist/{issueId})
+    @GetMapping("/{projectId}/issuelist/{issueId}")
     public String getIssueDetail(@PathVariable("issueId") String issueId, Model model) {
         try {
-            // issueId를 사용하여 DB에서 이슈 상세 정보를 조회
             IssueDto issue = issueService.getIssueById(issueId);
-            model.addAttribute("issue", issue); // JSP에서 사용할 'issue' 객체
+            model.addAttribute("issue", issue);
         } catch (SQLException e) {
             e.printStackTrace();
-            model.addAttribute("errorMsg", "이슈 상세 정보를 불러오는 중 오류가 발생했습니다.");
-            return "errorPage"; // 오류 페이지로 리다이렉트
+            model.addAttribute("errorMsg", "An error occurred while loading issue details.");
+            return "errorPage";
         }
-
-        // JSP 파일 경로를 반환. WEB-INF/views/organization/issue/issuedetail.jsp
         return "organization/pms/issue/issuedetail";
     }
     
-    @PutMapping("/issue/update")
+    // Issue update (PUT /main/project/{projectId}/issuelist/update)
+    @PutMapping("/{projectId}/issuelist/update")
     @ResponseBody
-    public Map<String, String> updateIssue(@RequestBody IssueDto issueDto) {
+    public Map<String, String> updateIssue(@PathVariable("projectId") String projectId,
+                                           @RequestBody IssueDto issueDto) {
         try {
+            issueDto.setProjectId(projectId);
             issueService.updateIssue(issueDto);
-            return Collections.singletonMap("message", "이슈가 성공적으로 수정되었습니다.");
+            return Collections.singletonMap("message", "Issue successfully updated.");
         } catch (SQLException e) {
             e.printStackTrace();
-            return Collections.singletonMap("error", "이슈 수정 중 오류가 발생했습니다.");
+            return Collections.singletonMap("error", "An error occurred while updating the issue.");
         }
     }
     
-    @DeleteMapping("/issue/{issueId}")
+    // Issue delete (DELETE /main/project/{projectId}/issuelist/{issueId})
+    @DeleteMapping("/{projectId}/issuelist/{issueId}")
     @ResponseBody
-    public Map<String, String> deleteIssue(@PathVariable String issueId) {
+    public Map<String, String> deleteIssue(@PathVariable("projectId") String projectId,
+                                           @PathVariable("issueId") String issueId) {
         try {
             issueService.deleteIssue(issueId);
-            return Collections.singletonMap("message", "이슈가 성공적으로 삭제되었습니다.");
+            return Collections.singletonMap("message", "Issue successfully deleted.");
         } catch (SQLException e) {
             e.printStackTrace();
-            return Collections.singletonMap("error", "이슈 삭제 중 오류가 발생했습니다.");
+            return Collections.singletonMap("error", "An error occurred while deleting the issue.");
         }
     }
 }
