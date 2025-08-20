@@ -97,4 +97,16 @@
 		DELETE FROM TASK
 		WHERE TASK_ID = #{taskId}
 	</delete>
+	
+	<select id="getTaskListByProjectId" parameterType="string" resultType="com.Semicolon.pms.dto.TaskDto">
+        SELECT
+            TASK_ID     AS taskId,
+            TASK_TITLE  AS taskTitle
+        FROM
+            TASK
+        WHERE
+            PROJECT_ID = #{projectId}
+        ORDER BY
+            TASK_REG_DATE ASC
+    </select>
 </mapper>

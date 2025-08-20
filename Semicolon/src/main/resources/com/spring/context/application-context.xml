@@ -116,6 +116,6 @@
 
 	<bean id="issueReplyService"
 		class="com.Semicolon.pms.service.IssueReplyServiceImpl">
-		<property name="issueReplyDAO" ref="issueReplyDAO" />
+		<constructor-arg ref="issueReplyDAO" />
 	</bean>
 </beans>
