@@ -115,11 +115,12 @@
 		<div class="custom-modal-form-group">
             <label for="taskNameSelect">일감이름</label>
             <select id="taskNameSelect">
-                <option value="">선택</option>
-                <c:forEach var="task" items="${taskList}">
-                    <option value="${task.taskId}">${task.taskName}</option>
-                </c:forEach>
-            </select>
+    <option value="">선택</option>
+    <c:forEach var="task" items="${taskList}">
+        <%-- taskName -> taskTitle --%>
+        <option value="${task.taskId}">${task.taskTitle}</option>
+    </c:forEach>
+</select>
             </div>
         </div>
         <div class="custom-modal-buttons">
@@ -133,7 +134,7 @@
     <%@ include file="/WEB-INF/views/module/footer.jsp" %>
     
     <script>
-    const currentProjectId = "${projectId}"; 
+    const currentProjectId = "PJ-001"; 
 
     function openCreateIssueModal() {
         document.getElementById('createIssueModal').style.display = 'block';
@@ -211,7 +212,7 @@
             issueCreatorId: "user-001"
         };
         
-        const postUrl = `/main/project/${projectId}/issuelist`;
+        const postUrl = `project/main/project/PJ-001/issuelist`;
 
         fetch(postUrl, {
             method: 'POST',

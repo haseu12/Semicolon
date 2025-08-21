@@ -20,7 +20,6 @@
         <result property="taskTitle" column="TASK_TITLE" />
     </resultMap>
 
-    <!-- 페이징, 검색, 그리고 projectId를 기준으로 이슈 목록을 조회하는 쿼리 -->
     <select id="getIssueListByProjectId" parameterType="com.Semicolon.command.PageMaker" resultMap="issueMap">
         SELECT *
         FROM (
@@ -33,14 +32,18 @@
             LEFT JOIN
                 TASK t ON i.TASK_ID = t.TASK_ID
             WHERE
-                i.PROJECT_ID = #{projectId, jdbcType=VARCHAR} <if test="searchQuery != null and searchQuery != ''"> AND i.ISSUE_TITLE LIKE '%' || #{searchQuery, jdbcType=VARCHAR} || '%' </if>
+                i.PROJECT_ID = #{projectId} <if test="searchQuery != null and !searchQuery.equals('')">
+                AND i.ISSUE_TITLE LIKE '%' || #{searchQuery} || '%'
+            </if>
         )
         WHERE rnum BETWEEN #{startRow} AND #{endRow} </select>
-    
+
     <select id="getTotalCountByProjectId" parameterType="com.Semicolon.command.PageMaker" resultType="int">
         SELECT COUNT(*)
         FROM ISSUE
-        WHERE PROJECT_ID = #{projectId, jdbcType=VARCHAR} <if test="searchQuery != null and searchQuery != ''"> AND ISSUE_TITLE LIKE '%' || #{searchQuery, jdbcType=VARCHAR} || '%' </if>
+        WHERE PROJECT_ID = #{projectId} <if test="searchQuery != null and !searchQuery.equals('')">
+            AND ISSUE_TITLE LIKE '%' || #{searchQuery} || '%'
+        </if>
     </select>
 
     <!-- 새로운 이슈 등록 -->

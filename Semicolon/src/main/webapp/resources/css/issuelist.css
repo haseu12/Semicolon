@@ -1,12 +1,6 @@
 @charset "UTF-8";
 
-/* ==================================== */
-/* 1. Main Content Area (issuelist specific) */
-/* ==================================== */
-/* common.css에서 기본 스타일이 정의되므로, 여기서는 특화된 오버라이드만 */
 .main-content {
-    /* common.css에 flex-grow, padding, background-color, box-shadow, border-radius가 정의되어 있음 */
-    /* 필요시 이슈 목록 페이지의 main-content에 추가적인 스타일 정의 */
 }
 
 /* 메인 콘텐츠 내 실제 내용 영역 */
@@ -22,16 +16,14 @@
     position: relative; /* 모달 때문에 필요 (common.css에 모달이 있으므로 이 부분은 필요 없을 수도 있음) */
 }
 
-/* 페이지 제목 (이슈) */
+
 .page-title {
     font-size: 24px;
     color: #333;
     margin-bottom: 20px;
 }
 
-/* ==================================== */
-/* 2. Issue Controls (Search Bar & Create Button) */
-/* ==================================== */
+
 .issue-controls {
     display: flex; /* 검색창과 버튼을 가로로 정렬 */
     justify-content: space-between; /* 양 끝 정렬 */
@@ -68,7 +60,7 @@
     color: #bbb;
 }
 
-/* 새 이슈 생성 버튼 스타일 */
+
 .create-issue-btn {
     background-color: #6A3CD7; /* 보라색 배경 */
     color: #ffffff;
@@ -92,10 +84,6 @@
     background-color: #552cb0; /* 호버 시 색상 변경 */
 }
 
-/* ==================================== */
-/* 3. Issue List Table */
-/* ==================================== */
-/* 이슈 목록 테이블 컨테이너 */
 .issue-list-container {
     flex-grow: 1; /* 테이블이 남은 공간을 채우도록 */
     overflow-x: auto; /* 테이블 내용이 길어지면 가로 스크롤 */
@@ -142,7 +130,6 @@
     text-decoration: underline;
 }
 
-/* 담당자 아바타 */
 .user-avatar {
     width: 30px;
     height: 30px;
@@ -151,21 +138,17 @@
     vertical-align: middle; /* 텍스트와 수직 정렬 */
 }
 
-/* 상태 아이콘 (테이블 첫 번째 열) */
 .status-icon {
     font-size: 16px;
     margin-right: 5px;
     vertical-align: middle;
 }
 
-/* 이미지에 맞게 색상 정의 (한글 상태명과 일치시켜야 함) */
 .status-icon.진행중 { color: #5cb85c; } /* 녹색 */
 .status-icon.완료 { color: #5bc0de; } /* 파란색 */
 .status-icon.검토중 { color: #f0ad4e; } /* 주황색 */
 .status-icon.대기중 { color: #d9534f; } /* 빨간색 */
 
-
-/* 상태 배지 (테이블 상태 열) */
 .status-badge {
     display: inline-block;
     padding: 4px 8px;
@@ -176,18 +159,8 @@
     white-space: nowrap; /* 줄바꿈 방지 */
 }
 
-/* 이미지에 맞게 색상 정의 (한글 상태명과 일치시켜야 함) */
 .status-badge.진행중-badge { background-color: #5cb85c; }
 .status-badge.완료-badge { background-color: #5bc0de; }
 .status-badge.검토중-badge { background-color: #f0ad4e; }
 .status-badge.대기중-badge { background-color: #d9534f; }
 
-
-/* ==================================== */
-/* 4. Pagination & Modal Styles (Removed/Moved) */
-/* ==================================== */
-/* 페이지네이션 스타일은 제거됩니다. */
-/* .pagination { display: none; } */
-
-/* 모달 관련 스타일은 common.css로 이동했으므로 여기서는 제거됩니다. */
-/* .modal, .modal-overlay 등은 common.css 참조 */
